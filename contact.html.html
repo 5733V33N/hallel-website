@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Hallel Engineering Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══ RESET & TOKENS ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --blue:        #1E6DEB;
+      --blue-dark:   #1455C0;
+      --blue-glow:   rgba(30,109,235,0.35);
+      --blue-subtle: rgba(30,109,235,0.08);
+      --white:       #FFFFFF;
+      --grey:        #6B7280;
+      --grey-muted:  rgba(255,255,255,0.55);
+      --charcoal:    #0D1117;
+      --surface:     #111827;
+      --surface-2:   #1a2235;
+      --border:      rgba(255,255,255,0.07);
+      --border-blue: rgba(30,109,235,0.30);
+      --text-muted:  rgba(255,255,255,0.55);
+      --text-body:   rgba(255,255,255,0.78);
+      --font-display:'Barlow Condensed',sans-serif;
+      --font-body:   'Barlow',sans-serif;
+      --font-mono:   'DM Mono',monospace;
+      --nav-h:       72px;
+      --max-w:       1320px;
+      --pad-x:       60px;
+      --green:       #22c55e;
+      --green-subtle:rgba(34,197,94,0.10);
+      --green-border:rgba(34,197,94,0.30);
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:var(--font-body); background:var(--charcoal); color:var(--white); overflow-x:hidden; }
+
+    /* ══ KEYFRAMES ════════════════════════════════════════════ */
+    @keyframes heroZoom   { from{transform:scale(1.04);} to{transform:scale(1.00);} }
+    @keyframes pulse      { 0%,100%{box-shadow:0 0 0 0 var(--blue-glow);}50%{box-shadow:0 0 0 6px transparent;} }
+    @keyframes greenPulse { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.45);}50%{box-shadow:0 0 0 6px transparent;} }
+    @keyframes slideIn    { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes checkPop   { 0%{transform:scale(0);}70%{transform:scale(1.2);}100%{transform:scale(1);} }
+    @keyframes spin       { to{transform:rotate(360deg);} }
+
+    /* ── Scroll-reveal ── */
+    .reveal,.reveal-left,.reveal-right { opacity:0; transition:opacity .75s ease, transform .75s ease; }
+    .reveal       { transform:translateY(28px); }
+    .reveal-left  { transform:translateX(-32px); }
+    .reveal-right { transform:translateX(32px); }
+    .reveal.in,.reveal-left.in,.reveal-right.in { opacity:1; transform:none; }
+
+    /* ══ NAVBAR ═══════════════════════════════════════════════ */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:200; height:var(--nav-h); display:flex; align-items:center; padding:0 var(--pad-x); background:rgba(7,15,32,.96); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 1px 0 var(--border); }
+    .navbar-inner { width:100%; max-width:var(--max-w); margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+    .logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+    .logo-mark { width:38px; height:38px; background:var(--blue); clip-path:polygon(0 100%,50% 0,100% 100%,80% 100%,50% 30%,20% 100%); }
+    .logo-text { display:flex; flex-direction:column; line-height:1; }
+    .logo-name { font-family:var(--font-display); font-size:20px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--white); }
+    .logo-tag  { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; color:var(--blue); text-transform:uppercase; margin-top:3px; }
+    .nav-links { display:flex; align-items:center; gap:2px; list-style:none; }
+    .nav-links a { display:block; padding:8px 13px; font-family:var(--font-body); font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.75); text-decoration:none; border-radius:4px; transition:color .2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:4px; left:13px; right:13px; height:1px; background:var(--blue); transform:scaleX(0); transition:transform .25s ease; }
+    .nav-links a:hover { color:var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform:scaleX(1); }
+    .nav-links a.active { color:var(--white); }
+    .nav-cta { background:var(--blue)!important; color:var(--white)!important; padding:9px 20px!important; border-radius:4px!important; font-weight:600!important; transition:background .2s!important; }
+    .nav-cta:hover { background:var(--blue-dark)!important; }
+    .nav-cta::after { display:none!important; }
+
+    /* ══ SHARED CHROME ════════════════════════════════════════ */
+    .grid-overlay { position:absolute; inset:0; background-image:linear-gradient(rgba(30,109,235,.038) 1px,transparent 1px),linear-gradient(90deg,rgba(30,109,235,.038) 1px,transparent 1px); background-size:60px 60px; pointer-events:none; }
+    .top-line { position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--blue) 0%,rgba(30,109,235,.15) 55%,transparent 100%); }
+    .glow-tr { position:absolute; top:-80px; right:-120px; width:500px; height:500px; background:radial-gradient(circle,rgba(30,109,235,.09) 0%,transparent 70%); pointer-events:none; }
+    .glow-bl { position:absolute; bottom:-80px; left:-120px; width:480px; height:480px; background:radial-gradient(circle,rgba(30,109,235,.09) 0%,transparent 70%); pointer-events:none; }
+    .eyebrow  { display:inline-flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .ey-line  { width:32px; height:2px; background:var(--blue); }
+    .ey-text  { font-family:var(--font-mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--blue); }
+
+    /* ══ PAGE HERO ════════════════════════════════════════════ */
+    .page-hero { position:relative; width:100%; height:420px; display:flex; align-items:flex-end; overflow:hidden; }
+    .hero-bg   { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80&auto=format&fit=crop'); background-size:cover; background-position:center 45%; transform:scale(1.04); animation:heroZoom 14s ease-out forwards; }
+    .hero-ov1  { position:absolute; inset:0; background:linear-gradient(105deg,rgba(5,15,35,.92) 0%,rgba(10,28,65,.82) 50%,rgba(5,15,35,.48) 100%); }
+    .hero-ov2  { position:absolute; inset:0; background:linear-gradient(to top,rgba(5,12,28,.97) 0%,transparent 55%); }
+    .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(30,109,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(30,109,235,.055) 1px,transparent 1px); background-size:60px 60px; opacity:.55; }
+    .hero-bar  { position:absolute; top:0; bottom:0; left:0; width:4px; background:linear-gradient(to bottom,transparent 10%,var(--blue) 35%,var(--blue) 65%,transparent 90%); }
+    .hero-content { position:relative; z-index:10; width:100%; max-width:var(--max-w); margin:0 auto; padding:0 var(--pad-x) 52px; }
+    .breadcrumb { display:flex; align-items:center; gap:8px; margin-bottom:18px; font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); }
+    .breadcrumb a { color:var(--text-muted); text-decoration:none; transition:color .2s; }
+    .breadcrumb a:hover { color:var(--blue); }
+    .bc-sep { color:var(--blue); opacity:.5; }
+    .bc-cur { color:var(--blue); }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:14px; }
+    .hero-dot { width:6px; height:6px; border-radius:50%; background:var(--blue); animation:pulse 2s infinite; }
+    .hero-eyebrow-text { font-family:var(--font-mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--blue); }
+    .hero-title { font-family:var(--font-display); font-size:clamp(52px,5.5vw,80px); font-weight:800; line-height:1.0; letter-spacing:-0.01em; text-transform:uppercase; color:var(--white); margin-bottom:14px; }
+    .hero-title .accent { color:var(--blue); }
+    .hero-sub { font-size:16px; font-weight:300; color:var(--text-body); max-width:520px; line-height:1.70; }
+
+    /* ══ CONTACT SECTION ══════════════════════════════════════ */
+    .contact-section { position:relative; padding:96px var(--pad-x) 100px; background:var(--surface); overflow:hidden; }
+    .contact-inner { position:relative; max-width:var(--max-w); margin:0 auto; display:grid; grid-template-columns:1fr 1.1fr; gap:72px; align-items:start; }
+
+    /* ── Info Panel (left) ── */
+    .contact-info { display:flex; flex-direction:column; }
+    .contact-info-heading { font-family:var(--font-display); font-size:clamp(36px,3vw,50px); font-weight:800; line-height:1.0; letter-spacing:-0.01em; text-transform:uppercase; color:var(--white); margin-bottom:10px; }
+    .contact-info-heading .accent { color:var(--blue); }
+    .contact-hdiv { display:flex; align-items:center; gap:10px; margin-bottom:24px; }
+    .contact-hdiv-line { width:52px; height:2px; background:var(--blue); }
+    .contact-hdiv-dot  { width:4px; height:4px; border-radius:50%; background:var(--grey); }
+    .contact-intro { font-size:15px; font-weight:300; line-height:1.80; color:var(--text-body); margin-bottom:36px; }
+
+    .contact-items { display:flex; flex-direction:column; gap:14px; margin-bottom:36px; }
+    .contact-item { display:flex; align-items:flex-start; gap:16px; padding:18px 20px; background:var(--surface-2); border:1px solid var(--border); border-radius:6px; transition:border-color .3s, box-shadow .3s, background .3s; position:relative; overflow:hidden; }
+    .contact-item:hover { border-color:rgba(30,109,235,.50); background:rgba(30,109,235,.06); box-shadow:0 8px 24px rgba(0,0,0,.20); }
+    .contact-item::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--blue); transform:scaleY(0); transform-origin:bottom; transition:transform .35s ease; }
+    .contact-item:hover::before { transform:scaleY(1); }
+    .contact-item-icon { width:42px; height:42px; background:var(--blue-subtle); border:1px solid var(--border-blue); border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .3s, border-color .3s; }
+    .contact-item:hover .contact-item-icon { background:rgba(30,109,235,.20); border-color:rgba(30,109,235,.55); }
+    .contact-item-icon svg { width:19px; height:19px; color:var(--blue); fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .contact-item-icon svg.filled { fill:currentColor; stroke:none; }
+    .contact-item-body { display:flex; flex-direction:column; gap:3px; }
+    .contact-item-label { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); }
+    .contact-item-value { font-size:15px; font-weight:400; color:var(--white); line-height:1.55; }
+    .contact-item-value a { color:var(--white); text-decoration:none; transition:color .2s; }
+    .contact-item-value a:hover { color:var(--blue); }
+
+    .contact-hours-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(30,109,235,.10); border:1px solid var(--border-blue); border-radius:4px; padding:10px 16px; margin-bottom:36px; }
+    .contact-hours-dot   { width:6px; height:6px; border-radius:50%; background:var(--green); animation:greenPulse 2.2s infinite; }
+    .contact-hours-text  { font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-body); }
+    .contact-hours-text strong { color:var(--green); }
+
+    .contact-social { display:flex; gap:10px; }
+    .contact-social-link { width:38px; height:38px; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:4px; display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--text-muted); transition:background .25s, border-color .25s, color .25s, transform .2s; }
+    .contact-social-link:hover { background:var(--blue); border-color:var(--blue); color:var(--white); transform:translateY(-2px); }
+    .contact-social-link svg { width:16px; height:16px; flex-shrink:0; }
+
+    /* ── Form (right) ── */
+    .contact-form-wrap { position:relative; }
+    .form-card { background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:44px 40px; position:relative; overflow:hidden; }
+    .form-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--blue),rgba(30,109,235,.35)); }
+    .form-card::after  { content:''; position:absolute; bottom:0; right:0; width:28px; height:28px; border-bottom:2px solid rgba(30,109,235,.30); border-right:2px solid rgba(30,109,235,.30); }
+
+    .form-title    { font-family:var(--font-display); font-size:26px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--white); margin-bottom:6px; }
+    .form-subtitle { font-size:14px; font-weight:300; color:var(--text-muted); margin-bottom:32px; line-height:1.6; }
+
+    .form-grid  { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .form-group { display:flex; flex-direction:column; gap:7px; }
+    .form-group.full { grid-column:span 2; }
+    .form-label { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+    .form-label .req { opacity:.65; }
+
+    .form-input, .form-select, .form-textarea {
+      width:100%; font-family:var(--font-body); font-size:14px; font-weight:300;
+      color:var(--white); background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10); border-radius:4px; padding:12px 14px;
+      outline:none; transition:border-color .25s, background .25s, box-shadow .25s;
+      -webkit-appearance:none; appearance:none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color:rgba(255,255,255,.25); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--blue); background:rgba(30,109,235,.06); box-shadow:0 0 0 3px rgba(30,109,235,.14); }
+    .form-input:hover, .form-select:hover, .form-textarea:hover { border-color:rgba(255,255,255,.22); }
+    .form-select option { background:var(--surface-2); color:var(--white); }
+    .form-textarea { resize:vertical; min-height:120px; line-height:1.65; }
+
+    .form-upload { width:100%; border:1.5px dashed rgba(255,255,255,.14); border-radius:4px; padding:18px 16px; display:flex; align-items:center; justify-content:center; gap:12px; cursor:pointer; transition:border-color .25s, background .25s; margin-bottom:6px; }
+    .form-upload:hover { border-color:var(--blue); background:rgba(30,109,235,.05); }
+    .form-upload-icon { width:30px; height:30px; background:var(--blue-subtle); border:1px solid var(--border-blue); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .form-upload-icon svg { width:15px; height:15px; color:var(--blue); fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .form-upload-text strong { display:block; font-size:13px; font-weight:500; color:var(--text-body); }
+    .form-upload-text span   { font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); }
+    .form-upload input[type="file"] { display:none; }
+
+    .form-submit { width:100%; margin-top:20px; display:flex; align-items:center; justify-content:center; gap:10px; font-family:var(--font-body); font-size:14px; font-weight:700; letter-spacing:.10em; text-transform:uppercase; background:var(--blue); color:var(--white); border:none; border-radius:4px; padding:16px 28px; cursor:pointer; position:relative; overflow:hidden; box-shadow:0 4px 20px rgba(30,109,235,.40); transition:background .25s, transform .25s, box-shadow .25s; }
+    .form-submit::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 60%); opacity:0; transition:opacity .25s; }
+    .form-submit:hover { background:var(--blue-dark); transform:translateY(-2px); box-shadow:0 8px 28px rgba(30,109,235,.55); }
+    .form-submit:hover::before { opacity:1; }
+    .form-submit:active { transform:translateY(0); }
+    .form-submit.loading { pointer-events:none; opacity:.75; }
+    .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:white; border-radius:50%; animation:spin .7s linear infinite; display:none; }
+    .form-submit.loading .spinner { display:block; }
+    .form-submit.loading .submit-label { display:none; }
+
+    .form-success { display:none; flex-direction:column; align-items:center; text-align:center; padding:48px 20px; gap:16px; }
+    .success-icon { width:64px; height:64px; background:var(--green-subtle); border:2px solid var(--green-border); border-radius:50%; display:flex; align-items:center; justify-content:center; animation:checkPop .5s .1s ease both; }
+    .success-icon svg { width:28px; height:28px; color:var(--green); fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .success-title { font-family:var(--font-display); font-size:28px; font-weight:800; text-transform:uppercase; color:var(--white); }
+    .success-body  { font-size:14px; font-weight:300; color:var(--text-body); line-height:1.70; max-width:340px; }
+    .success-note  { font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-muted); }
+    .success-reset { background:none; border:1px solid var(--border-blue); color:var(--blue); font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; padding:10px 20px; border-radius:3px; cursor:pointer; transition:background .2s; }
+    .success-reset:hover { background:rgba(30,109,235,.10); }
+
+    .form-privacy { font-size:12px; font-weight:300; color:var(--text-muted); text-align:center; margin-top:10px; line-height:1.60; }
+    .form-privacy a { color:var(--blue); text-decoration:none; }
+
+    /* ══ MAP SECTION ══════════════════════════════════════════ */
+    .map-section { position:relative; background:var(--charcoal); overflow:hidden; }
+    .map-header  { position:relative; z-index:2; max-width:var(--max-w); margin:0 auto; padding:72px var(--pad-x) 44px; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+    .map-header-left { max-width:520px; }
+    .map-section-title { font-family:var(--font-display); font-size:clamp(36px,3vw,50px); font-weight:800; line-height:1.0; letter-spacing:-0.01em; text-transform:uppercase; color:var(--white); margin-bottom:10px; }
+    .map-section-title .accent { color:var(--blue); }
+    .map-section-sub { font-size:15px; font-weight:300; color:var(--text-body); line-height:1.75; max-width:420px; }
+    .map-open-link { display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(30,109,235,.35); padding-bottom:2px; align-self:flex-end; transition:color .2s, border-color .2s; }
+    .map-open-link:hover { color:#5BA4FF; border-color:#5BA4FF; }
+    .map-open-link svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    .map-frame-wrap { position:relative; max-width:var(--max-w); margin:0 auto; padding:0 var(--pad-x) 80px; }
+    .map-frame { position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--border); height:480px; }
+    .map-frame iframe { width:100%; height:100%; border:none; display:block; filter:invert(90%) hue-rotate(180deg) brightness(.85) contrast(.95); }
+    .map-bk-tl { position:absolute; top:-4px; left:-4px; width:40px; height:40px; border-top:3px solid var(--blue); border-left:3px solid var(--blue); z-index:3; pointer-events:none; }
+    .map-bk-br { position:absolute; bottom:-4px; right:-4px; width:40px; height:40px; border-bottom:3px solid var(--blue); border-right:3px solid var(--blue); z-index:3; pointer-events:none; }
+
+    .map-pin-card { position:absolute; top:20px; left:20px; z-index:10; background:rgba(8,18,42,.92); backdrop-filter:blur(14px); border:1px solid var(--border-blue); border-radius:5px; padding:14px 18px; display:flex; align-items:center; gap:14px; max-width:290px; }
+    .map-pin-icon { width:36px; height:36px; background:var(--blue); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .map-pin-icon svg { width:17px; height:17px; fill:none; stroke:white; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .map-pin-name { font-family:var(--font-display); font-size:14px; font-weight:800; text-transform:uppercase; color:var(--white); line-height:1.1; margin-bottom:3px; }
+    .map-pin-addr { font-size:12px; font-weight:300; color:var(--text-muted); line-height:1.5; }
+    .map-pin-live { display:flex; align-items:center; gap:5px; font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin-top:5px; }
+    .map-pin-live-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:greenPulse 2s infinite; }
+
+    /* ══ FAQ SECTION ══════════════════════════════════════════ */
+    .faq-section { position:relative; padding:80px var(--pad-x) 90px; background:var(--surface); overflow:hidden; }
+    .faq-inner   { position:relative; max-width:var(--max-w); margin:0 auto; display:grid; grid-template-columns:1fr 1.4fr; gap:72px; align-items:start; }
+
+    .faq-section-title { font-family:var(--font-display); font-size:clamp(36px,3vw,50px); font-weight:800; text-transform:uppercase; letter-spacing:-0.01em; color:var(--white); line-height:1.0; margin-bottom:10px; }
+    .faq-section-title .accent { color:var(--blue); }
+    .faq-hdiv { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+    .faq-hdiv-line { width:52px; height:2px; background:var(--blue); }
+    .faq-hdiv-dot  { width:4px; height:4px; border-radius:50%; background:var(--grey); }
+    .faq-intro { font-size:15px; font-weight:300; line-height:1.80; color:var(--text-body); margin-bottom:28px; }
+    .faq-cta-link { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); text-decoration:none; border-bottom:1px solid rgba(30,109,235,.35); padding-bottom:2px; transition:color .2s, border-color .2s; }
+    .faq-cta-link:hover { color:#5BA4FF; border-color:#5BA4FF; }
+    .faq-cta-link svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    .faq-list { display:flex; flex-direction:column; gap:2px; }
+    .faq-item { background:var(--surface-2); border:1px solid var(--border); border-radius:5px; overflow:hidden; transition:border-color .3s; }
+    .faq-item:hover, .faq-item.open { border-color:rgba(30,109,235,.40); }
+    .faq-question { width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; background:none; border:none; color:var(--white); cursor:pointer; text-align:left; font-family:var(--font-body); font-size:15px; font-weight:500; line-height:1.4; }
+    .faq-q-icon { width:22px; height:22px; background:var(--blue-subtle); border:1px solid var(--border-blue); border-radius:3px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .3s, transform .3s; }
+    .faq-item.open .faq-q-icon { background:var(--blue); transform:rotate(45deg); }
+    .faq-q-icon svg { width:11px; height:11px; color:var(--blue); fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; transition:color .3s; }
+    .faq-item.open .faq-q-icon svg { color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+    .faq-answer p { padding:0 20px 18px; font-size:14px; font-weight:300; line-height:1.75; color:var(--text-body); }
+    .faq-item.open .faq-answer { max-height:200px; }
+
+    /* ══ FOOTER ═══════════════════════════════════════════════ */
+    .site-footer { position:relative; background:var(--charcoal); border-top:1px solid var(--border); overflow:hidden; }
+    .site-footer::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(30,109,235,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(30,109,235,.035) 1px,transparent 1px); background-size:60px 60px; pointer-events:none; }
+    .footer-glow    { position:absolute; bottom:-80px; left:-100px; width:420px; height:420px; background:radial-gradient(circle,rgba(30,109,235,.08) 0%,transparent 70%); pointer-events:none; }
+    .footer-top-bar { position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--blue) 0%,rgba(30,109,235,.30) 50%,transparent 100%); }
+    .footer-mini { position:relative; z-index:2; max-width:var(--max-w); margin:0 auto; padding:32px var(--pad-x); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    .footer-copy { font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
+    .footer-copy span { color:var(--blue); }
+    .footer-back { display:flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); text-decoration:none; transition:color .2s; }
+    .footer-back:hover { color:#5BA4FF; }
+  </style>
+</head>
+<body>
+
+  <!-- ════ NAVBAR ════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="hallel-engineering.html" class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <span class="logo-name">Hallel</span>
+          <span class="logo-tag">Engineering Ltd.</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="hallel-engineering.html">Home</a></li>
+        <li><a href="hallel-engineering-about-page.html">About</a></li>
+        <li><a href="hallel-engineering-services-page.html">Services</a></li>
+        <li><a href="hallel-engineering-projects-page.html">Projects</a></li>
+        <li><a href="hallel-engineering.html#testimonials">Testimonials</a></li>
+        <li><a href="#" class="nav-cta active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ════ PAGE HERO ═════════════════════════════════════════ -->
+  <div class="page-hero" style="padding-top:var(--nav-h)">
+    <div class="hero-bg"></div>
+    <div class="hero-ov1"></div>
+    <div class="hero-ov2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-bar"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="hallel-engineering.html">Home</a>
+        <span class="bc-sep">/</span>
+        <span class="bc-cur">Contact Us</span>
+      </div>
+      <div class="hero-eyebrow">
+        <div class="hero-dot"></div>
+        <span class="hero-eyebrow-text">24/7 Support Available</span>
+      </div>
+      <h1 class="hero-title">Get In <span class="accent">Touch</span></h1>
+      <p class="hero-sub">Ready to start your next engineering project? Our team is here to discuss your requirements, provide expert guidance, and deliver a tailored solution.</p>
+    </div>
+  </div>
+
+
+  <!-- ════ CONTACT SECTION ═══════════════════════════════════ -->
+  <section class="contact-section" id="contact">
+    <div class="grid-overlay"></div>
+    <div class="top-line"></div>
+    <div class="glow-tr"></div>
+
+    <div class="contact-inner">
+
+      <!-- LEFT: Info Panel -->
+      <div class="contact-info reveal-left">
+
+        <div class="eyebrow"><div class="ey-line"></div><span class="ey-text">Reach Us</span></div>
+        <h2 class="contact-info-heading">Let's Build<br><span class="accent">Together</span></h2>
+        <div class="contact-hdiv"><div class="contact-hdiv-line"></div><div class="contact-hdiv-dot"></div></div>
+        <p class="contact-intro">Whether you have a project brief ready or are just exploring options, our team is available to help you move from concept to construction. Reach out through any of the channels below or use the contact form.</p>
+
+        <div class="contact-items">
+
+          <!-- Phone -->
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Phone Numbers</span>
+              <div class="contact-item-value">
+                <a href="tel:+2348033213581">+234 803 321 3581</a><br>
+                <a href="tel:+2348211118721">+234 821 111 8721</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Email Address</span>
+              <div class="contact-item-value">
+                <a href="mailto:hallel_engineeringltd@yahoo.com">hallel_engineeringltd@yahoo.com</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Office Address</span>
+              <div class="contact-item-value">7 Majaro Close, Sabo,<br>Ikorodu, Lagos State, Nigeria</div>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" class="filled" style="color:var(--blue);"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <span class="contact-item-label">WhatsApp</span>
+              <div class="contact-item-value"><a href="https://wa.me/2348033213581" target="_blank">Chat on WhatsApp &rarr;</a></div>
+            </div>
+          </div>
+
+        </div><!-- /contact-items -->
+
+        <div class="contact-hours-badge">
+          <div class="contact-hours-dot"></div>
+          <span class="contact-hours-text">Support Available &mdash; <strong>24 / 7</strong> &middot; Mon&ndash;Sat: 7am&ndash;8pm WAT</span>
+        </div>
+
+        <!-- Social icons -->
+        <div class="contact-social">
+          <a href="#" class="contact-social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="contact-social-link" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="contact-social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://wa.me/2348033213581" class="contact-social-link" aria-label="WhatsApp" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </a>
+        </div>
+
+      </div><!-- /contact-info -->
+
+
+      <!-- RIGHT: Contact Form -->
+      <div class="contact-form-wrap reveal-right">
+        <div class="form-card" id="form-card">
+
+          <!-- Form view -->
+          <div id="form-view">
+            <div class="form-title">Send Us a Message</div>
+            <div class="form-subtitle">Fill out the form and a member of our team will respond within 24 hours.</div>
+
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="f-name">Full Name <span class="req">*</span></label>
+                  <input class="form-input" type="text" id="f-name" placeholder="e.g. Engr. Adeyemi" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-company">Company / Organisation</label>
+                  <input class="form-input" type="text" id="f-company" placeholder="Your company name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-email">Email Address <span class="req">*</span></label>
+                  <input class="form-input" type="email" id="f-email" placeholder="you@company.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-phone">Phone Number <span class="req">*</span></label>
+                  <input class="form-input" type="tel" id="f-phone" placeholder="+234 800 000 0000" required />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="f-service">Service Required</label>
+                  <select class="form-select" id="f-service">
+                    <option value="" disabled selected>Select a service...</option>
+                    <option>Design &amp; Construction of Jetties &amp; Shore-walls</option>
+                    <option>Welding &amp; Steel Fabrication</option>
+                    <option>Erosion Control</option>
+                    <option>Shore-line Protection (Rip-rap &amp; Geo-textile)</option>
+                    <option>Drainage Systems</option>
+                    <option>Steel Sheet Pipe Wall Rehabilitation</option>
+                    <option>General Enquiry</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="f-location">Project Location</label>
+                  <input class="form-input" type="text" id="f-location" placeholder="e.g. Port Harcourt, Rivers State" />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="f-message">Project Description <span class="req">*</span></label>
+                  <textarea class="form-textarea" id="f-message" placeholder="Briefly describe your project requirements, scope, and timeline..." required></textarea>
+                </div>
+              </div>
+
+              <label class="form-upload" for="f-file">
+                <div class="form-upload-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="form-upload-text">
+                  <strong id="upload-label">Attach Project Brief (optional)</strong>
+                  <span>PDF, DOC, DWG &mdash; max 10MB</span>
+                </div>
+                <input type="file" id="f-file" accept=".pdf,.doc,.docx,.dwg" />
+              </label>
+
+              <button type="submit" class="form-submit" id="submit-btn">
+                <span class="submit-label" style="display:flex;align-items:center;gap:10px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Send Message
+                </span>
+                <div class="spinner"></div>
+              </button>
+            </form>
+
+            <p class="form-privacy">By submitting this form you agree to our <a href="#">Privacy Policy</a>. Your information is handled with complete confidentiality.</p>
+          </div><!-- /form-view -->
+
+          <!-- Success view -->
+          <div class="form-success" id="success-view">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="success-title">Message Sent!</div>
+            <p class="success-body">Thank you for reaching out. A member of the Hallel Engineering team will review your enquiry and respond within 24 business hours.</p>
+            <p class="success-note">Reference: HEL-2024-<span id="ref-num">0000</span></p>
+            <button class="success-reset" id="reset-btn">Send Another Message</button>
+          </div>
+
+        </div><!-- /form-card -->
+      </div><!-- /contact-form-wrap -->
+
+    </div><!-- /contact-inner -->
+  </section><!-- /contact-section -->
+
+
+  <!-- ════ MAP SECTION ═══════════════════════════════════════ -->
+  <section class="map-section" id="map">
+    <div class="grid-overlay"></div>
+    <div class="glow-bl"></div>
+
+    <div class="map-header">
+      <div class="map-header-left">
+        <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-text">Our Location</span></div>
+        <h2 class="map-section-title reveal">Find Our <span class="accent">Office</span></h2>
+        <p class="map-section-sub reveal">Visit us at our Ikorodu office or schedule a site meeting at your project location across Nigeria.</p>
+      </div>
+      <a href="https://maps.google.com/?q=Sabo+Ikorodu+Lagos+Nigeria" target="_blank" rel="noopener" class="map-open-link reveal">
+        Open in Google Maps
+        <svg width="13" height="13" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <div class="map-frame-wrap reveal">
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15855.38624248454!2d3.496819!3d6.601927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103be2b69000000b%3A0x6b4bfabb40bc7!2sSabo%2C%20Ikorodu%2C%20Lagos!5e0!3m2!1sen!2sng!4v1703000000000!5m2!1sen!2sng"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Hallel Engineering — Ikorodu, Lagos">
+        </iframe>
+        <div class="map-bk-tl"></div>
+        <div class="map-bk-br"></div>
+        <div class="map-pin-card">
+          <div class="map-pin-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="map-pin-name">Hallel Engineering Ltd.</div>
+            <div class="map-pin-addr">7 Majaro Close, Sabo<br>Ikorodu, Lagos State</div>
+            <div class="map-pin-live"><div class="map-pin-live-dot"></div>Office Open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- /map-section -->
+
+
+  <!-- ════ FAQ SECTION ═══════════════════════════════════════ -->
+  <section class="faq-section" id="faq">
+    <div class="grid-overlay"></div>
+    <div class="top-line"></div>
+    <div class="glow-tr"></div>
+
+    <div class="faq-inner">
+
+      <!-- Left -->
+      <div>
+        <div class="eyebrow reveal"><div class="ey-line"></div><span class="ey-text">Common Questions</span></div>
+        <h2 class="faq-section-title reveal">Frequently<br>Asked <span class="accent">Questions</span></h2>
+        <div class="faq-hdiv reveal"><div class="faq-hdiv-line"></div><div class="faq-hdiv-dot"></div></div>
+        <p class="faq-intro reveal">Can't find your answer? Our team is available by phone, email, or WhatsApp — or use the contact form above.</p>
+        <a href="#contact" class="faq-cta-link reveal">
+          Send a Question
+          <svg width="12" height="12" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <!-- Right: Accordion -->
+      <div class="faq-list">
+
+        <div class="faq-item reveal">
+          <button class="faq-question">What types of projects does Hallel Engineering handle?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>We specialise in marine infrastructure (jetties, shore-walls), structural steel fabrication, erosion control, shore-line protection, drainage systems, and steel pipe wall rehabilitation — serving government, oil &amp; gas, commercial, and residential clients across Nigeria.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">How do I request a project quote?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>Fill out the contact form above with your project details, or call us directly. One of our engineers will arrange a site visit or consultation call to assess your requirements and prepare a detailed, no-obligation quotation.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">What states do you operate in?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>We are based in Lagos but operate across Nigeria — with active and completed projects in Rivers State, Delta State, Abia State, Imo State, Lagos, Ogun, Bayelsa, Akwa Ibom, and Edo State.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">Are you ISO certified and COREN registered?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>Yes. We hold ISO 9001:2015 quality management certification, and all principal engineers are COREN-registered. We are also certified by CORBON and are active NIA members.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">What is your typical project turnaround time?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>Small fabrication or drainage works: 4–8 weeks. Medium-scale projects: 3–6 months. Marine infrastructure and large civil contracts: 6–18 months. All projects include a formally agreed delivery schedule at kick-off.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">Do you handle design as well as construction?
+            <div class="faq-q-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </button>
+          <div class="faq-answer"><p>Yes. We offer full design-and-build services — feasibility studies, structural design, hydrological analysis, and construction drawing production — giving you a single accountable partner from concept to commissioning.</p></div>
+        </div>
+
+      </div><!-- /faq-list -->
+    </div><!-- /faq-inner -->
+  </section><!-- /faq-section -->
+
+
+  <!-- ════ FOOTER ════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-glow"></div>
+    <div class="footer-top-bar"></div>
+    <div class="footer-mini">
+      <div class="footer-copy">&copy; 2024 <span>Hallel Engineering Ltd.</span> All Rights Reserved.</div>
+      <a href="hallel-engineering.html" class="footer-back">&larr; Back to Main Site</a>
+    </div>
+  </footer>
+
+
+  <!-- ════ SCRIPTS ════════════════════════════════════════════ -->
+  <script>
+    /* ── Scroll-reveal ── */
+    function revealEl(el) {
+      const d = parseFloat(getComputedStyle(el).transitionDelay) * 1000 || 0;
+      setTimeout(() => el.classList.add('in'), d);
+    }
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+      if (!els.length) return;
+      els.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) revealEl(el);
+      });
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) { revealEl(e.target); obs.unobserve(e.target); } });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(el => { if (!el.classList.contains('in')) obs.observe(el); });
+      } else {
+        els.forEach(el => el.classList.add('in'));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initReveal);
+    } else {
+      initReveal();
+    }
+    let _fs = true;
+    window.addEventListener('scroll', () => { if (_fs) { initReveal(); _fs = false; } }, { passive: true });
+
+    /* ── FAQ accordion ── */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    /* ── Contact form ── */
+    const form        = document.getElementById('contact-form');
+    const submitBtn   = document.getElementById('submit-btn');
+    const formView    = document.getElementById('form-view');
+    const successView = document.getElementById('success-view');
+    const resetBtn    = document.getElementById('reset-btn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      /* Validate required fields */
+      let valid = true;
+      form.querySelectorAll('[required]').forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = 'rgba(239,68,68,.65)';
+          field.style.boxShadow   = '0 0 0 3px rgba(239,68,68,.12)';
+          valid = false;
+          field.addEventListener('input', () => {
+            field.style.borderColor = '';
+            field.style.boxShadow   = '';
+          }, { once: true });
+        }
+      });
+      if (!valid) return;
+
+      /* Loading state */
+      submitBtn.classList.add('loading');
+
+      /* Simulate send (replace with real endpoint as needed) */
+      setTimeout(() => {
+        submitBtn.classList.remove('loading');
+        formView.style.display    = 'none';
+        successView.style.display = 'flex';
+        document.getElementById('ref-num').textContent =
+          Math.floor(1000 + Math.random() * 9000);
+      }, 1800);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      formView.style.display    = 'block';
+      successView.style.display = 'none';
+    });
+
+    /* ── File upload label ── */
+    document.getElementById('f-file').addEventListener('change', function () {
+      const lbl = document.getElementById('upload-label');
+      if (this.files && this.files.length) lbl.textContent = this.files[0].name;
+    });
+  </script>
+
+</body>
+</html>

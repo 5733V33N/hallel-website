@@ -1,0 +1,3851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hallel Engineering — Building Excellence in Civil Engineering & Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════
+       RESET & DESIGN TOKENS
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1E6DEB;
+      --blue-dark:   #1455C0;
+      --blue-glow:   rgba(30,109,235,0.35);
+      --blue-subtle: rgba(30,109,235,0.08);
+      --white:       #FFFFFF;
+      --grey:        #6B7280;
+      --grey-muted:  rgba(255,255,255,0.55);
+      --charcoal:    #0D1117;
+      --surface:     #111827;
+      --surface-2:   #1a2235;
+      --border:      rgba(255,255,255,0.07);
+      --border-blue: rgba(30,109,235,0.30);
+      --text-muted:  rgba(255,255,255,0.55);
+      --text-body:   rgba(255,255,255,0.78);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --nav-h:       72px;
+      --section-py:  120px;
+      --max-w:       1320px;
+      --pad-x:       60px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--charcoal);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .icon {
+      fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ══════════════════════════════════════
+       SHARED ANIMATIONS & KEYFRAMES
+    ══════════════════════════════════════ */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeRight{ from { opacity:0; transform:translateX(32px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes heroZoom { from { transform:scale(1.04); } to { transform:scale(1.00); } }
+    @keyframes fillBar  { to   { transform:scaleX(1); } }
+    @keyframes scrollDrop {
+      0%   { transform:scaleY(0); transform-origin:top;    opacity:1; }
+      50%  { transform:scaleY(1); transform-origin:top;    opacity:1; }
+      51%  { transform:scaleY(1); transform-origin:bottom; }
+      100% { transform:scaleY(0); transform-origin:bottom; opacity:0; }
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow:0 0 0 0 var(--blue-glow); }
+      50%      { box-shadow:0 0 0 6px transparent; }
+    }
+    @keyframes isoPulse {
+      0%,100% { box-shadow:0 0 0 0 rgba(30,109,235,0.5); }
+      50%      { box-shadow:0 0 0 5px transparent; }
+    }
+
+    /* ── Scroll-reveal utility (JS-driven) ─────── */
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 0;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal       { transform: translateY(30px); }
+    .reveal-left  { transform: translateX(-36px); }
+    .reveal-right { transform: translateX(36px); }
+    .reveal.in, .reveal-left.in, .reveal-right.in {
+      opacity: 1;
+      transform: none;
+    }
+
+
+    /* ══════════════════════════════════════
+       SHARED BUTTONS
+    ══════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      text-decoration: none; border-radius: 3px;
+      padding: 15px 30px;
+      transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn svg { flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 4px 20px rgba(30,109,235,0.40);
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg,rgba(255,255,255,0.12) 0%,transparent 60%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .btn-primary:hover { background:var(--blue-dark); box-shadow:0 6px 28px rgba(30,109,235,0.55); transform:translateY(-2px); }
+    .btn-primary:hover::before { opacity:1; }
+
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-secondary:hover { border-color:var(--white); background:rgba(255,255,255,0.07); transform:translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      padding: 14px 26px;
+    }
+    .btn-ghost:hover { border-color:var(--white); background:rgba(255,255,255,0.06); transform:translateY(-2px); }
+
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .navbar {
+      position: fixed; top:0; left:0; right:0;
+      z-index: 200;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 var(--pad-x);
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+    .navbar.scrolled {
+      background: rgba(7,15,32,0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .navbar-inner {
+      width: 100%; max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+
+    .logo-mark {
+      width:38px; height:38px;
+      background: var(--blue);
+      clip-path: polygon(0 100%,50% 0,100% 100%,80% 100%,50% 30%,20% 100%);
+      flex-shrink: 0;
+    }
+
+    .logo-text { display:flex; flex-direction:column; line-height:1; }
+
+    .logo-name {
+      font-family: var(--font-display);
+      font-size:20px; font-weight:800;
+      letter-spacing:0.08em; text-transform:uppercase; color:var(--white);
+    }
+    .logo-tag {
+      font-family: var(--font-mono);
+      font-size:9px; letter-spacing:0.2em;
+      color:var(--blue); text-transform:uppercase; margin-top:3px;
+    }
+
+    .nav-links { display:flex; align-items:center; gap:2px; list-style:none; }
+
+    .nav-links a {
+      display:block; padding:8px 13px;
+      font-family: var(--font-body);
+      font-size:13px; font-weight:500;
+      letter-spacing:0.06em; text-transform:uppercase;
+      color:rgba(255,255,255,0.75);
+      text-decoration:none; border-radius:4px;
+      transition:color 0.2s;
+      position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute;
+      bottom:4px; left:13px; right:13px;
+      height:1px; background:var(--blue);
+      transform:scaleX(0); transition:transform 0.25s ease;
+    }
+    .nav-links a:hover { color:var(--white); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform:scaleX(1); }
+    .nav-links a.active { color:var(--white); }
+
+    .nav-cta {
+      background: var(--blue) !important; color:var(--white) !important;
+      padding: 9px 20px !important; border-radius:4px !important;
+      font-weight:600 !important; transition:background 0.2s !important;
+    }
+    .nav-cta:hover  { background:var(--blue-dark) !important; }
+    .nav-cta::after { display:none !important; }
+
+
+    /* ══════════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════════ */
+    .hero {
+      position: relative; width:100%;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position:absolute; inset:0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80&auto=format&fit=crop');
+      background-size:cover; background-position:center 40%;
+      transform:scale(1.04);
+      animation: heroZoom 12s ease-out forwards;
+    }
+
+    .hero-overlay-1 {
+      position:absolute; inset:0;
+      background: linear-gradient(105deg,rgba(5,15,35,0.88) 0%,rgba(10,28,65,0.75) 40%,rgba(5,15,35,0.28) 100%);
+    }
+    .hero-overlay-2 {
+      position:absolute; inset:0;
+      background: linear-gradient(to top,rgba(5,10,25,0.72) 0%,transparent 52%);
+    }
+
+    /* Blueprint grid */
+    .hero-grid {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,0.055) 1px,transparent 1px);
+      background-size:60px 60px;
+      opacity:0.55;
+    }
+
+    /* Left accent bar */
+    .hero-accent-bar {
+      position:absolute; top:0; bottom:0; left:0; width:4px;
+      background: linear-gradient(to bottom,transparent 10%,var(--blue) 35%,var(--blue) 65%,transparent 90%);
+    }
+
+    .hero-content {
+      position:relative; z-index:10;
+      width:100%; max-width:var(--max-w);
+      margin:0 auto;
+      padding: var(--nav-h) var(--pad-x) 0;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:40px; align-items:center;
+      min-height:100vh;
+    }
+
+    /* ── Hero Left ── */
+    .hero-left { display:flex; flex-direction:column; }
+
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      margin-bottom:28px;
+      opacity:0; animation:fadeUp 0.7s 0.2s ease forwards;
+    }
+    .hero-badge-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:var(--blue); animation:pulse 2s infinite;
+    }
+    .hero-badge-text {
+      font-family:var(--font-mono);
+      font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--blue);
+    }
+
+    .hero-headline {
+      font-family:var(--font-display);
+      font-size:clamp(48px,5.2vw,72px);
+      font-weight:800; line-height:1.0;
+      letter-spacing:-0.01em; text-transform:uppercase; color:var(--white);
+      margin-bottom:28px;
+      opacity:0; animation:fadeUp 0.8s 0.35s ease forwards;
+    }
+    .hero-headline .accent { color:var(--blue); display:block; }
+
+    .hero-divider {
+      display:flex; align-items:center; gap:12px;
+      margin-bottom:28px;
+      opacity:0; animation:fadeUp 0.7s 0.50s ease forwards;
+    }
+    .hero-divider-line { width:48px; height:2px; background:var(--blue); }
+    .hero-divider-dot  { width:4px; height:4px; border-radius:50%; background:var(--grey); }
+
+    .hero-body {
+      font-size:clamp(16px,1.3vw,18px);
+      font-weight:300; line-height:1.75; color:rgba(255,255,255,0.80);
+      max-width:480px; margin-bottom:44px;
+      opacity:0; animation:fadeUp 0.7s 0.55s ease forwards;
+    }
+
+    .hero-actions {
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+      opacity:0; animation:fadeUp 0.7s 0.70s ease forwards;
+    }
+
+    .hero-trust {
+      margin-top:52px;
+      display:flex; align-items:center; gap:32px;
+      opacity:0; animation:fadeUp 0.7s 0.85s ease forwards;
+    }
+    .trust-divider { width:1px; height:36px; background:rgba(255,255,255,0.18); }
+    .trust-item    { display:flex; flex-direction:column; }
+    .trust-number  {
+      font-family:var(--font-display);
+      font-size:28px; font-weight:800; color:var(--white); line-height:1;
+    }
+    .trust-number span { color:var(--blue); }
+    .trust-label {
+      font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--grey-muted); margin-top:4px;
+    }
+
+    /* ── Hero Right ── */
+    .hero-right {
+      display:flex; flex-direction:column;
+      align-items:flex-end; justify-content:center; gap:16px;
+      opacity:0; animation:fadeRight 0.9s 0.6s ease forwards;
+    }
+
+    .stat-card {
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.10);
+      backdrop-filter:blur(14px);
+      border-radius:6px; padding:24px 28px; width:260px;
+    }
+    .stat-card-label {
+      font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue);
+      margin-bottom:10px;
+    }
+    .stat-card-value {
+      font-family:var(--font-display);
+      font-size:36px; font-weight:800; color:var(--white); line-height:1;
+    }
+    .stat-card-sub  { font-size:13px; color:rgba(255,255,255,0.55); margin-top:6px; }
+    .stat-card-bar  { margin-top:14px; height:3px; background:rgba(255,255,255,0.10); border-radius:2px; overflow:hidden; }
+    .stat-card-fill {
+      height:100%; background:var(--blue); border-radius:2px;
+      animation:fillBar 1.6s 1.2s ease forwards;
+      transform-origin:left; transform:scaleX(0);
+    }
+
+    .hero-floating-tag {
+      display:flex; align-items:center; gap:10px;
+      background:rgba(30,109,235,0.18);
+      border:1px solid rgba(30,109,235,0.40);
+      border-radius:4px; padding:12px 18px; width:260px;
+    }
+    .tag-icon {
+      width:32px; height:32px; background:var(--blue); border-radius:3px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .tag-text strong { display:block; font-size:13px; font-weight:600; color:var(--white); line-height:1.2; }
+    .tag-text span   { font-size:11px; color:rgba(255,255,255,0.50); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position:absolute; bottom:78px; left:50%;
+      transform:translateX(-50%); z-index:10;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      opacity:0; animation:fadeUp 0.6s 1.2s ease forwards;
+    }
+    .scroll-text {
+      font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.38); text-transform:uppercase;
+    }
+    .scroll-line {
+      width:1px; height:36px;
+      background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent);
+      animation:scrollDrop 1.6s infinite;
+    }
+
+    /* Hero bottom service bar */
+    .hero-bottom-bar {
+      position:absolute; bottom:0; left:0; right:0;
+      height:60px;
+      background:rgba(5,12,28,0.88);
+      backdrop-filter:blur(12px);
+      border-top:1px solid rgba(255,255,255,0.07);
+      display:flex; align-items:center; justify-content:center; z-index:10;
+    }
+    .bottom-bar-inner {
+      max-width:var(--max-w); width:100%; padding:0 var(--pad-x);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .service-tags { display:flex; align-items:center; gap:24px; }
+    .service-tag  {
+      display:flex; align-items:center; gap:7px;
+      font-size:11.5px; font-weight:500;
+      letter-spacing:0.06em; text-transform:uppercase;
+      color:rgba(255,255,255,0.52);
+    }
+    .service-tag-dot { width:5px; height:5px; border-radius:50%; background:var(--blue); opacity:0.85; }
+    .bottom-bar-divider { width:1px; height:22px; background:rgba(255,255,255,0.12); }
+    .bottom-bar-cta {
+      font-family:var(--font-mono);
+      font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--blue); text-decoration:none;
+      display:flex; align-items:center; gap:8px;
+    }
+    .bottom-bar-cta:hover { color:#5BA4FF; }
+
+
+    /* ══════════════════════════════════════
+       SECTION BRIDGE STRIP
+    ══════════════════════════════════════ */
+    .section-bridge {
+      background:var(--charcoal);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:16px var(--pad-x);
+    }
+    .bridge-inner {
+      max-width:var(--max-w); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .bridge-breadcrumb {
+      display:flex; align-items:center; gap:8px;
+      font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted);
+    }
+    .bridge-sep     { color:var(--blue); opacity:0.5; }
+    .bridge-current { color:var(--blue); }
+    .bridge-link {
+      display:flex; align-items:center; gap:8px;
+      font-family:var(--font-mono);
+      font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--blue); text-decoration:none;
+    }
+    .bridge-link:hover { color:#5BA4FF; }
+
+
+    /* ══════════════════════════════════════
+       ABOUT SECTION
+    ══════════════════════════════════════ */
+    .about {
+      position:relative;
+      padding:var(--section-py) var(--pad-x);
+      background:var(--surface);
+      overflow:visible; /* FIX: allow absolutely-positioned children to bleed outside */
+    }
+
+    /* Blueprint grid overlay */
+    .about-grid-overlay {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,0.04) 1px,transparent 1px);
+      background-size:60px 60px;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    /* Top blue accent line */
+    .about-top-line {
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue) 0%,rgba(30,109,235,0.15) 55%,transparent 100%);
+    }
+
+    /* Ambient glow */
+    .about-glow {
+      position:absolute; top:-120px; right:-160px;
+      width:560px; height:560px;
+      background:radial-gradient(circle,rgba(30,109,235,0.10) 0%,transparent 70%);
+      pointer-events:none;
+    }
+
+    .about-inner {
+      position:relative;
+      max-width:var(--max-w); margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:center;
+    }
+
+    /* ── Image Column ── */
+    .about-image-col {
+      position:relative;
+      /* extra right padding to accommodate the thumb bleed */
+      padding-right:32px;
+    }
+
+    .about-img-frame {
+      position:relative; border-radius:6px;
+      overflow:hidden;
+      aspect-ratio:4/5; max-height:580px;
+    }
+
+    .about-img-frame img {
+      width:100%; height:100%;
+      object-fit:cover; object-position:center top;
+      display:block;
+      transition:transform 0.8s ease;
+    }
+    .about-img-frame:hover img { transform:scale(1.03); }
+
+    /* Bottom gradient on image */
+    .about-img-frame::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 55%,rgba(5,12,28,0.68) 100%);
+      pointer-events:none;
+    }
+
+    /* Blueprint corner brackets — top-left and bottom-right */
+    .about-bracket-tl,
+    .about-bracket-br {
+      position:absolute; width:44px; height:44px; z-index:3; pointer-events:none;
+    }
+    .about-bracket-tl { top:-4px; left:-4px; border-top:3px solid var(--blue); border-left:3px solid var(--blue); }
+    .about-bracket-br { bottom:-4px; right:28px; border-bottom:3px solid var(--blue); border-right:3px solid var(--blue); }
+
+    /* Experience pill — floats over bottom-left of image */
+    .about-exp-pill {
+      position:absolute; bottom:24px; left:24px; z-index:10;
+      background:rgba(8,18,42,0.90);
+      backdrop-filter:blur(14px);
+      border:1px solid var(--border-blue);
+      border-radius:5px; padding:14px 18px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .exp-pill-icon {
+      width:38px; height:38px; background:var(--blue); border-radius:4px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .exp-pill-text strong {
+      display:block; font-family:var(--font-display);
+      font-size:26px; font-weight:800; color:var(--white); line-height:1;
+    }
+    .exp-pill-text strong span { color:var(--blue); }
+    .exp-pill-text em {
+      display:block; font-style:normal; font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+      color:var(--text-muted); margin-top:3px;
+    }
+
+    /* ISO cert badge — positioned relative to image column, outside the frame */
+    .about-cert-badge {
+      position:absolute; top:20px; right:4px; z-index:10;
+      background:var(--blue); border-radius:5px;
+      padding:10px 14px;
+      display:flex; flex-direction:column; align-items:center; gap:2px;
+      box-shadow:0 8px 24px rgba(30,109,235,0.50);
+    }
+    .cert-badge-icon { width:20px; height:20px; color:white; }
+    .cert-badge-label {
+      font-family:var(--font-mono); font-size:9px; letter-spacing:0.16em;
+      text-transform:uppercase; color:rgba(255,255,255,0.88);
+      text-align:center; line-height:1.4;
+    }
+
+    /* Thumbnail secondary image — bleed to the right */
+    .about-thumb {
+      position:absolute; bottom:24px; right:0; z-index:10;
+      width:120px; height:120px; border-radius:5px; overflow:hidden;
+      border:3px solid var(--surface);
+      box-shadow:0 10px 30px rgba(0,0,0,0.50);
+    }
+    .about-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    /* ── Text Column ── */
+    .about-text-col { display:flex; flex-direction:column; }
+
+    .section-eyebrow {
+      display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
+    }
+    .eyebrow-line { width:32px; height:2px; background:var(--blue); }
+    .eyebrow-text {
+      font-family:var(--font-mono);
+      font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--blue);
+    }
+
+    .section-title {
+      font-family:var(--font-display);
+      font-size:clamp(40px,3.6vw,56px);
+      font-weight:800; line-height:1.0;
+      letter-spacing:-0.01em; text-transform:uppercase; color:var(--white);
+      margin-bottom:10px;
+    }
+    .section-title .accent { color:var(--blue); }
+
+    .title-divider {
+      display:flex; align-items:center; gap:10px; margin-bottom:26px;
+    }
+    .title-divider-line { width:52px; height:2px; background:var(--blue); }
+    .title-divider-dot  { width:4px; height:4px; border-radius:50%; background:var(--grey); }
+
+    .about-body {
+      font-size:clamp(15px,1.2vw,17px);
+      font-weight:300; line-height:1.80; color:var(--text-body);
+      margin-bottom:14px;
+    }
+    .about-body + .about-body { margin-bottom:0; }
+    .about-body strong { font-weight:600; color:var(--white); }
+
+    /* Feature checklist */
+    .about-features {
+      list-style:none; margin-top:26px; margin-bottom:40px;
+      display:flex; flex-direction:column; gap:11px;
+    }
+    .about-features li {
+      display:flex; align-items:flex-start; gap:11px;
+      font-size:14px; font-weight:400; color:var(--text-body); line-height:1.5;
+    }
+    .feature-check {
+      flex-shrink:0; width:18px; height:18px; margin-top:1px;
+      background:var(--blue-subtle);
+      border:1px solid var(--border-blue);
+      border-radius:3px;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* Staggered reveal delays for list items */
+    .about-features li:nth-child(1) { transition-delay:0.00s; }
+    .about-features li:nth-child(2) { transition-delay:0.08s; }
+    .about-features li:nth-child(3) { transition-delay:0.16s; }
+    .about-features li:nth-child(4) { transition-delay:0.24s; }
+
+    /* Stats grid */
+    .about-stats {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      border:1px solid var(--border);
+      border-radius:6px; overflow:hidden;
+    }
+
+    .stat-item {
+      background:var(--surface-2);
+      padding:26px 22px;
+      display:flex; flex-direction:column; align-items:flex-start; gap:13px;
+      position:relative; transition:background 0.25s;
+    }
+    .stat-item:hover { background:rgba(30,109,235,0.10); }
+    .stat-item::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--blue); transform:scaleX(0); transform-origin:left;
+      transition:transform 0.4s ease;
+    }
+    .stat-item:hover::before { transform:scaleX(1); }
+    .stat-item + .stat-item   { border-left:1px solid var(--border); }
+
+    .stat-icon-wrap {
+      width:42px; height:42px;
+      background:var(--blue-subtle); border:1px solid var(--border-blue);
+      border-radius:5px; display:flex; align-items:center; justify-content:center;
+    }
+    .stat-icon { width:20px; height:20px; color:var(--blue); }
+
+    .stat-number {
+      font-family:var(--font-display);
+      font-size:40px; font-weight:800; color:var(--white); line-height:1; letter-spacing:-0.02em;
+    }
+    .stat-number .unit { font-size:24px; color:var(--blue); }
+
+    .stat-label {
+      font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted);
+    }
+
+    /* About CTAs */
+    .about-actions {
+      display:flex; align-items:center; gap:14px; margin-top:32px; flex-wrap:wrap;
+    }
+
+    .iso-tag {
+      display:flex; align-items:center; gap:8px; margin-left:auto;
+      background:rgba(30,109,235,0.10);
+      border:1px solid rgba(30,109,235,0.28);
+      border-radius:4px; padding:9px 14px;
+    }
+    .iso-tag-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:var(--blue); animation:isoPulse 2.2s infinite;
+    }
+    .iso-tag-text {
+      font-family:var(--font-mono);
+      font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue);
+    }
+
+
+    /* ══════════════════════════════════════
+       SERVICES SECTION
+    ══════════════════════════════════════ */
+    .services {
+      position: relative;
+      padding: var(--section-py) var(--pad-x);
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    /* Blueprint grid — same density as hero/about */
+    .services-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,109,235,0.038) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Ambient glow — left side this time for variation */
+    .services-glow {
+      position: absolute; bottom: -80px; left: -120px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(30,109,235,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .services-inner {
+      position: relative;
+      max-width: var(--max-w); margin: 0 auto;
+    }
+
+    /* ── Section Header ── */
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 40px;
+    }
+
+    .services-header-left { max-width: 560px; }
+
+    .services-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .services-eyebrow-line { width: 32px; height: 2px; background: var(--blue); }
+    .services-eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue);
+    }
+
+    .services-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 3.4vw, 54px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.01em; text-transform: uppercase; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .services-title .accent { color: var(--blue); }
+
+    .services-subtitle {
+      font-size: 15px; font-weight: 300; line-height: 1.75;
+      color: var(--text-body); max-width: 460px;
+    }
+
+    /* Header right — CTA link */
+    .services-header-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); text-decoration: none;
+      border-bottom: 1px solid rgba(30,109,235,0.35);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
+    .services-header-cta:hover { color: #5BA4FF; border-color: #5BA4FF; }
+
+    /* ── 3-Column Card Grid ── */
+    .services-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ── Service Card ── */
+    .svc-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 36px 30px 32px;
+      display: flex; flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    /* Hover lift + blue border glow */
+    .svc-card:hover {
+      border-color: rgba(30,109,235,0.55);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(30,109,235,0.20);
+    }
+
+    /* Card number — top right watermark */
+    .svc-card-num {
+      position: absolute; top: 20px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 52px; font-weight: 800; line-height: 1;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -0.02em;
+      pointer-events: none; user-select: none;
+      transition: color 0.3s;
+    }
+    .svc-card:hover .svc-card-num { color: rgba(30,109,235,0.07); }
+
+    /* Top blue accent bar — grows on hover */
+    .svc-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), rgba(30,109,235,0.4));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+
+    /* Bottom-left corner bracket decoration */
+    .svc-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 28px; height: 28px;
+      border-bottom: 2px solid rgba(30,109,235,0.25);
+      border-left:   2px solid rgba(30,109,235,0.25);
+      border-radius: 0 0 0 4px;
+      transition: border-color 0.3s;
+    }
+    .svc-card:hover::after { border-color: rgba(30,109,235,0.60); }
+
+    /* Icon wrapper */
+    .svc-icon-wrap {
+      width: 52px; height: 52px;
+      background: var(--blue-subtle);
+      border: 1px solid var(--border-blue);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+      flex-shrink: 0;
+    }
+    .svc-card:hover .svc-icon-wrap {
+      background: rgba(30,109,235,0.16);
+      border-color: rgba(30,109,235,0.55);
+      box-shadow: 0 0 20px rgba(30,109,235,0.20);
+    }
+
+    .svc-icon {
+      width: 26px; height: 26px;
+      color: var(--blue);
+      fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+    .svc-card:hover .svc-icon { transform: scale(1.12); }
+
+    /* Card title */
+    .svc-title {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 800;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--white); line-height: 1.1;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+    .svc-card:hover .svc-title { color: var(--white); }
+
+    /* Divider under title */
+    .svc-divider {
+      width: 32px; height: 2px; background: var(--blue);
+      margin-bottom: 14px; border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+    .svc-card:hover .svc-divider { width: 52px; }
+
+    /* Description */
+    .svc-desc {
+      font-size: 14px; font-weight: 300; line-height: 1.72;
+      color: var(--text-muted);
+      flex: 1;
+      transition: color 0.2s;
+    }
+    .svc-card:hover .svc-desc { color: var(--text-body); }
+
+    /* Learn more link */
+    .svc-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(30,109,235,0.70);
+      text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .svc-card:hover .svc-link { color: var(--blue); gap: 10px; }
+    .svc-link svg { flex-shrink: 0; }
+
+    /* Stagger delays for card reveal */
+    .svc-card:nth-child(1) { transition-delay: 0.00s; }
+    .svc-card:nth-child(2) { transition-delay: 0.08s; }
+    .svc-card:nth-child(3) { transition-delay: 0.16s; }
+    .svc-card:nth-child(4) { transition-delay: 0.24s; }
+    .svc-card:nth-child(5) { transition-delay: 0.32s; }
+    .svc-card:nth-child(6) { transition-delay: 0.40s; }
+
+
+    /* ══════════════════════════════════════
+       WHY CHOOSE US SECTION
+    ══════════════════════════════════════ */
+    .why {
+      position: relative;
+      padding: var(--section-py) var(--pad-x);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    /* Top accent line — same language as About section */
+    .why-top-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, rgba(30,109,235,0.15) 55%, transparent 100%);
+    }
+
+    /* Blueprint grid overlay */
+    .why-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,109,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Glow — centred this time */
+    .why-glow {
+      position: absolute; top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 640px; height: 400px;
+      background: radial-gradient(ellipse, rgba(30,109,235,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .why-inner {
+      position: relative;
+      max-width: var(--max-w); margin: 0 auto;
+    }
+
+    /* ── Centred Section Header ── */
+    .why-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .why-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .why-eyebrow-line { width: 28px; height: 2px; background: var(--blue); }
+    .why-eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--blue);
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 3.4vw, 54px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.01em; text-transform: uppercase; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .why-title .accent { color: var(--blue); }
+
+    .why-subtitle {
+      font-size: 15px; font-weight: 300; line-height: 1.75;
+      color: var(--text-body);
+      max-width: 480px; margin: 0 auto;
+    }
+
+    /* ── 3-Column Horizontal Feature Row ── */
+    .why-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;                        /* dividers handle spacing */
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* ── Feature Block ── */
+    .why-block {
+      position: relative;
+      padding: 52px 44px 48px;
+      display: flex; flex-direction: column;
+      align-items: flex-start;
+      background: var(--surface-2);
+      transition: background 0.3s;
+      overflow: hidden;
+    }
+
+    /* Vertical dividers between blocks */
+    .why-block + .why-block {
+      border-left: 1px solid var(--border);
+    }
+
+    /* Blue top-bar sweep on hover */
+    .why-block::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), rgba(30,109,235,0.35));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.38s ease;
+    }
+    .why-block:hover { background: rgba(30,109,235,0.06); }
+    .why-block:hover::before { transform: scaleX(1); }
+
+    /* Large background number watermark */
+    .why-block-num {
+      position: absolute; bottom: 16px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 96px; font-weight: 800; line-height: 1;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -0.04em;
+      pointer-events: none; user-select: none;
+      transition: color 0.35s;
+    }
+    .why-block:hover .why-block-num { color: rgba(30,109,235,0.055); }
+
+    /* ── Icon ── */
+    .why-icon-wrap {
+      position: relative;
+      width: 64px; height: 64px;
+      background: var(--blue-subtle);
+      border: 1px solid var(--border-blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 32px;
+      flex-shrink: 0;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .why-block:hover .why-icon-wrap {
+      background: rgba(30,109,235,0.18);
+      border-color: rgba(30,109,235,0.60);
+      box-shadow: 0 0 24px rgba(30,109,235,0.22);
+    }
+
+    /* Tiny corner accent on icon box */
+    .why-icon-wrap::after {
+      content: '';
+      position: absolute; bottom: -4px; right: -4px;
+      width: 12px; height: 12px;
+      border-bottom: 2px solid var(--blue);
+      border-right:  2px solid var(--blue);
+      border-radius: 0 0 2px 0;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .why-block:hover .why-icon-wrap::after { opacity: 1; }
+
+    .why-icon {
+      width: 30px; height: 30px; color: var(--blue);
+      fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+    .why-block:hover .why-icon { transform: scale(1.1) rotate(-3deg); }
+
+    /* ── Feature Title ── */
+    .why-block-title {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 800;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--white); line-height: 1.1;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+
+    /* Animated divider under title */
+    .why-block-divider {
+      width: 36px; height: 2px;
+      background: var(--blue); border-radius: 1px;
+      margin-bottom: 16px;
+      transition: width 0.35s ease;
+    }
+    .why-block:hover .why-block-divider { width: 56px; }
+
+    /* ── Description ── */
+    .why-block-desc {
+      font-size: 15px; font-weight: 300; line-height: 1.78;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    .why-block:hover .why-block-desc { color: var(--text-body); }
+
+    /* ── Stagger delays ── */
+    .why-block:nth-child(1) { transition-delay: 0.00s; }
+    .why-block:nth-child(2) { transition-delay: 0.12s; }
+    .why-block:nth-child(3) { transition-delay: 0.24s; }
+
+    /* ── Bottom CTA strip ── */
+    .why-cta-strip {
+      margin-top: 56px;
+      display: flex; align-items: center; justify-content: center; gap: 20px;
+    }
+
+    /* Inline trust badges */
+    .why-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(30,109,235,0.08);
+      border: 1px solid var(--border-blue);
+      border-radius: 4px; padding: 10px 16px;
+    }
+    .why-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+      animation: isoPulse 2.4s infinite;
+    }
+    .why-badge-text {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue);
+    }
+
+    .why-cta-divider { width: 1px; height: 28px; background: var(--border); }
+
+
+    /* ══════════════════════════════════════
+       FEATURED PROJECTS SECTION
+    ══════════════════════════════════════ */
+    .projects {
+      position: relative;
+      padding: var(--section-py) var(--pad-x);
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .projects-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,109,235,0.038) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .projects-glow {
+      position: absolute; top: -60px; right: -140px;
+      width: 580px; height: 580px;
+      background: radial-gradient(circle, rgba(30,109,235,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .projects-inner {
+      position: relative;
+      max-width: var(--max-w); margin: 0 auto;
+    }
+
+    /* Section header */
+    .projects-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px; gap: 40px;
+    }
+    .projects-header-left { max-width: 560px; }
+
+    .projects-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
+    }
+    .projects-eyebrow-line { width: 32px; height: 2px; background: var(--blue); }
+    .projects-eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue);
+    }
+
+    .projects-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 3.4vw, 54px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.01em; text-transform: uppercase; color: var(--white);
+      margin-bottom: 14px;
+    }
+    .projects-title .accent { color: var(--blue); }
+
+    .projects-subtitle {
+      font-size: 15px; font-weight: 300; line-height: 1.75;
+      color: var(--text-body); max-width: 440px;
+    }
+
+    .projects-header-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); text-decoration: none;
+      border-bottom: 1px solid rgba(30,109,235,0.35);
+      padding-bottom: 2px; white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      flex-shrink: 0; align-self: flex-end; margin-bottom: 4px;
+    }
+    .projects-header-cta:hover { color: #5BA4FF; border-color: #5BA4FF; }
+
+    /* Grid: hero card (col1, row1-2) + 2 standard + 1 wide (col2-3, row2) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 360px 300px;
+      gap: 24px;
+    }
+
+    .proj-card--hero { grid-column: 1; grid-row: 1 / 3; }
+    .proj-card--wide { grid-column: 2 / 4; grid-row: 2; }
+
+    /* Base card */
+    .proj-card {
+      position: relative;
+      border-radius: 6px; overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+      cursor: pointer;
+    }
+    .proj-card:hover {
+      border-color: rgba(30,109,235,0.55);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.45), 0 0 0 1px rgba(30,109,235,0.18);
+      transform: translateY(-4px);
+    }
+
+    /* Image */
+    .proj-img {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.7s ease;
+    }
+    .proj-card:hover .proj-img { transform: scale(1.05); }
+
+    /* Gradient overlay */
+    .proj-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(5,12,28,0.97) 0%,
+        rgba(5,12,28,0.58) 42%,
+        rgba(5,12,28,0.12) 100%
+      );
+      transition: background 0.35s;
+    }
+    .proj-card:hover .proj-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(5,12,28,0.99) 0%,
+        rgba(5,12,28,0.72) 48%,
+        rgba(5,12,28,0.22) 100%
+      );
+    }
+
+    /* Top blue sweep */
+    .proj-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; z-index: 4;
+      background: linear-gradient(90deg, var(--blue), rgba(30,109,235,0.35));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.38s ease;
+    }
+    .proj-card:hover::before { transform: scaleX(1); }
+
+    /* Corner bracket */
+    .proj-card::after {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 24px; height: 24px; z-index: 4;
+      border-bottom: 2px solid rgba(30,109,235,0.28);
+      border-right:  2px solid rgba(30,109,235,0.28);
+      transition: border-color 0.3s, width 0.3s, height 0.3s;
+    }
+    .proj-card:hover::after {
+      border-color: rgba(30,109,235,0.72); width: 34px; height: 34px;
+    }
+
+    /* Content anchored to bottom */
+    .proj-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 28px 26px; z-index: 3;
+    }
+
+    /* Category tag */
+    .proj-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px; letter-spacing: 0.20em; text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(30,109,235,0.14);
+      border: 1px solid rgba(30,109,235,0.35);
+      border-radius: 3px; padding: 5px 10px;
+      margin-bottom: 12px; width: fit-content;
+    }
+    .proj-tag-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+
+    /* Project name */
+    .proj-name {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 800;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--white); line-height: 1.1; margin-bottom: 8px;
+    }
+    .proj-card--hero .proj-name { font-size: 26px; }
+    .proj-card--wide .proj-name { font-size: 22px; }
+
+    /* Location */
+    .proj-location {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--grey-muted); margin-bottom: 12px;
+    }
+    .proj-location svg { flex-shrink: 0; opacity: 0.7; }
+
+    /* Animated divider */
+    .proj-divider {
+      width: 32px; height: 1.5px; background: var(--blue);
+      margin-bottom: 12px; border-radius: 1px;
+      transition: width 0.35s ease;
+    }
+    .proj-card:hover .proj-divider { width: 54px; }
+
+    /* Description — reveals on hover */
+    .proj-desc {
+      font-size: 13px; font-weight: 300; line-height: 1.68;
+      color: rgba(255,255,255,0.62);
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.35s ease;
+    }
+    .proj-card:hover .proj-desc { max-height: 120px; opacity: 1; margin-bottom: 14px; }
+
+    /* View link — slides up on hover */
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(30,109,235,0.80); text-decoration: none; margin-top: 4px;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.3s 0.1s, transform 0.3s 0.1s, color 0.2s;
+    }
+    .proj-card:hover .proj-link { opacity: 1; transform: translateY(0); color: var(--blue); }
+    .proj-link:hover { color: #5BA4FF; }
+
+    /* Stagger delays */
+    .proj-card:nth-child(1) { transition-delay: 0.00s; }
+    .proj-card:nth-child(2) { transition-delay: 0.10s; }
+    .proj-card:nth-child(3) { transition-delay: 0.20s; }
+    .proj-card:nth-child(4) { transition-delay: 0.30s; }
+
+    /* Bottom CTA */
+    .projects-cta {
+      margin-top: 52px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+    }
+
+
+    /* ══════════════════════════════════════
+       TESTIMONIALS SECTION
+    ══════════════════════════════════════ */
+    .testi {
+      position: relative;
+      padding: var(--section-py) var(--pad-x);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    /* Top accent line */
+    .testi-top-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, rgba(30,109,235,0.15) 55%, transparent 100%);
+    }
+
+    /* Blueprint grid */
+    .testi-grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,109,235,0.038) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Centred ambient glow */
+    .testi-glow {
+      position: absolute; bottom: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 420px;
+      background: radial-gradient(ellipse, rgba(30,109,235,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Giant background quote mark */
+    .testi-watermark {
+      position: absolute; top: 40px; right: 60px;
+      font-family: var(--font-display);
+      font-size: 320px; font-weight: 800; line-height: 1;
+      color: rgba(255,255,255,0.018);
+      pointer-events: none; user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    .testi-inner {
+      position: relative;
+      max-width: var(--max-w); margin: 0 auto;
+    }
+
+    /* ── Centred section header ── */
+    .testi-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .testi-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .testi-eyebrow-line { width: 28px; height: 2px; background: var(--blue); }
+    .testi-eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--blue);
+    }
+
+    .testi-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 3.4vw, 54px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.01em; text-transform: uppercase; color: var(--white);
+      margin-bottom: 14px;
+    }
+    .testi-title .accent { color: var(--blue); }
+
+    .testi-subtitle {
+      font-size: 15px; font-weight: 300; line-height: 1.75;
+      color: var(--text-body); max-width: 440px; margin: 0 auto;
+    }
+
+    /* ── 3-column card grid ── */
+    .testi-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    /* ── Single testimonial card ── */
+    .testi-card {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 36px 32px 32px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      overflow: hidden;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(30,109,235,0.50);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.32), 0 0 0 1px rgba(30,109,235,0.16);
+      transform: translateY(-4px);
+    }
+
+    /* Top blue sweep on hover */
+    .testi-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), rgba(30,109,235,0.35));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.38s ease;
+    }
+    .testi-card:hover::before { transform: scaleX(1); }
+
+    /* Bottom-left corner bracket */
+    .testi-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 26px; height: 26px;
+      border-bottom: 2px solid rgba(30,109,235,0.22);
+      border-left:   2px solid rgba(30,109,235,0.22);
+      border-radius: 0 0 0 4px;
+      transition: border-color 0.3s, width 0.3s, height 0.3s;
+    }
+    .testi-card:hover::after {
+      border-color: rgba(30,109,235,0.65); width: 34px; height: 34px;
+    }
+
+    /* Quote icon — top of card */
+    .testi-quote-icon {
+      width: 36px; height: 36px;
+      background: var(--blue-subtle);
+      border: 1px solid var(--border-blue);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .testi-card:hover .testi-quote-icon {
+      background: rgba(30,109,235,0.18);
+      border-color: rgba(30,109,235,0.55);
+    }
+    .testi-quote-icon svg { width: 16px; height: 16px; color: var(--blue); }
+
+    /* Star rating row */
+    .testi-stars {
+      display: flex; align-items: center; gap: 3px;
+      margin-bottom: 18px;
+    }
+    .testi-star {
+      width: 14px; height: 14px;
+      color: #F59E0B;       /* amber — visible against dark bg */
+      fill: #F59E0B;
+      stroke: none;
+    }
+    .testi-star--empty {
+      fill: none;
+      stroke: rgba(245,158,11,0.35);
+      stroke-width: 1.5;
+    }
+
+    /* Feedback text */
+    .testi-text {
+      font-size: 15px; font-weight: 300; line-height: 1.80;
+      color: var(--text-body);
+      flex: 1;
+      margin-bottom: 28px;
+      font-style: italic;
+      transition: color 0.2s;
+    }
+    .testi-card:hover .testi-text { color: var(--white); }
+
+    /* Divider before client info */
+    .testi-card-divider {
+      width: 100%; height: 1px;
+      background: var(--border);
+      margin-bottom: 22px;
+      transition: background 0.3s;
+    }
+    .testi-card:hover .testi-card-divider { background: var(--border-blue); }
+
+    /* Client info row */
+    .testi-client {
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    /* Avatar initials circle */
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 800;
+      color: var(--white); letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(30,109,235,0.30);
+      transition: box-shadow 0.3s;
+    }
+    .testi-card:hover .testi-avatar { box-shadow: 0 0 0 3px rgba(30,109,235,0.65); }
+
+    .testi-client-info { display: flex; flex-direction: column; }
+
+    .testi-client-name {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--white); line-height: 1.1;
+    }
+
+    .testi-client-role {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 4px;
+    }
+
+    /* Verified badge */
+    .testi-verified {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-subtle);
+      border: 1px solid var(--border-blue);
+      border-radius: 3px; padding: 4px 8px;
+      flex-shrink: 0;
+    }
+    .testi-verified-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* Stagger delays */
+    .testi-card:nth-child(1) { transition-delay: 0.00s; }
+    .testi-card:nth-child(2) { transition-delay: 0.10s; }
+    .testi-card:nth-child(3) { transition-delay: 0.20s; }
+
+    /* ── Summary trust bar below cards ── */
+    .testi-trust-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .testi-trust-item {
+      flex: 1;
+      padding: 24px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: var(--surface-2);
+      transition: background 0.25s;
+    }
+    .testi-trust-item:hover { background: rgba(30,109,235,0.07); }
+    .testi-trust-item + .testi-trust-item { border-left: 1px solid var(--border); }
+
+    .testi-trust-value {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 800; color: var(--white); line-height: 1;
+    }
+    .testi-trust-value span { color: var(--blue); }
+
+    .testi-trust-stars {
+      display: flex; gap: 2px; margin: 2px 0;
+    }
+    .tts { width: 12px; height: 12px; fill: #F59E0B; stroke: none; }
+
+    .testi-trust-label {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+
+    /* ══════════════════════════════════════
+       CONTACT CTA SECTION
+    ══════════════════════════════════════ */
+    .cta-section {
+      position: relative;
+      padding: 110px var(--pad-x);
+      overflow: hidden;
+      background: var(--blue);
+      isolation: isolate;
+    }
+
+    /* ── Background: construction photo + overlays ── */
+    .cta-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80&auto=format&fit=crop');
+      background-size: cover; background-position: center 55%;
+      opacity: 0.12;
+      z-index: 0;
+    }
+
+    /* Strong blue gradient overlay — makes blue the dominant colour */
+    .cta-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 85, 192, 0.97) 0%,
+        rgba(30, 109, 235, 0.93) 50%,
+        rgba(12, 60, 160, 0.97) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Blueprint grid — very faint white version for contrast */
+    .cta-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 2; pointer-events: none;
+    }
+
+    /* Top-left corner bracket — white version */
+    .cta-bracket-tl {
+      position: absolute; top: 40px; left: 60px;
+      width: 56px; height: 56px;
+      border-top: 3px solid rgba(255,255,255,0.22);
+      border-left: 3px solid rgba(255,255,255,0.22);
+      z-index: 3; pointer-events: none;
+    }
+
+    /* Bottom-right corner bracket */
+    .cta-bracket-br {
+      position: absolute; bottom: 40px; right: 60px;
+      width: 56px; height: 56px;
+      border-bottom: 3px solid rgba(255,255,255,0.22);
+      border-right:  3px solid rgba(255,255,255,0.22);
+      z-index: 3; pointer-events: none;
+    }
+
+    /* Radial light burst centred behind content */
+    .cta-burst {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(255,255,255,0.09) 0%, transparent 65%);
+      z-index: 2; pointer-events: none;
+    }
+
+    /* Diagonal decorative lines — engineering / technical feel */
+    .cta-lines {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      overflow: hidden;
+    }
+    .cta-lines::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -10%;
+      width: 55%; height: 200%;
+      background: linear-gradient(105deg,
+        transparent 45%,
+        rgba(255,255,255,0.03) 45%,
+        rgba(255,255,255,0.03) 47%,
+        transparent 47%,
+        transparent 54%,
+        rgba(255,255,255,0.025) 54%,
+        rgba(255,255,255,0.025) 56%,
+        transparent 56%
+      );
+    }
+    .cta-lines::after {
+      content: '';
+      position: absolute;
+      top: -40%; right: -10%;
+      width: 55%; height: 200%;
+      background: linear-gradient(75deg,
+        transparent 45%,
+        rgba(255,255,255,0.03) 45%,
+        rgba(255,255,255,0.03) 47%,
+        transparent 47%,
+        transparent 54%,
+        rgba(255,255,255,0.025) 54%,
+        rgba(255,255,255,0.025) 56%,
+        transparent 56%
+      );
+    }
+
+    /* ── Content — centred ── */
+    .cta-inner {
+      position: relative; z-index: 10;
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      gap: 0;
+    }
+
+    /* Badge / eyebrow */
+    .cta-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 4px; padding: 8px 18px;
+      margin-bottom: 32px;
+    }
+    .cta-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: white;
+      animation: ctaPulse 2s infinite;
+    }
+    @keyframes ctaPulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+      50%      { opacity: 0.8; box-shadow: 0 0 0 6px transparent; }
+    }
+    .cta-badge-text {
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.90);
+    }
+
+    /* Main headline */
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -0.01em; text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 24px;
+      max-width: 860px;
+    }
+
+    /* Accent word — white with underline instead of blue-on-blue */
+    .cta-headline .cta-accent {
+      position: relative; display: inline;
+    }
+    .cta-headline .cta-accent::after {
+      content: '';
+      position: absolute; left: 0; right: 0;
+      bottom: -4px; height: 3px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 2px;
+    }
+
+    /* Divider */
+    .cta-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .cta-divider-line { width: 56px; height: 2px; background: rgba(255,255,255,0.35); }
+    .cta-divider-dot  { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+
+    /* Support text */
+    .cta-body {
+      font-size: clamp(15px, 1.3vw, 17px);
+      font-weight: 300; line-height: 1.78;
+      color: rgba(255,255,255,0.82);
+      max-width: 560px; margin-bottom: 48px;
+    }
+
+    /* Button row */
+    .cta-actions {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 52px;
+    }
+
+    /* Primary CTA — white on this blue section */
+    .btn-cta-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: 15px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--white); color: var(--blue);
+      border: none; border-radius: 3px;
+      padding: 18px 40px;
+      cursor: pointer; text-decoration: none;
+      position: relative; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.2s;
+    }
+    .btn-cta-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(30,109,235,0.08) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .btn-cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.22);
+      background: #f0f5ff;
+    }
+    .btn-cta-primary:hover::before { opacity: 1; }
+
+    /* Secondary outline — white ghost on blue bg */
+    .btn-cta-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      border-radius: 3px; padding: 17px 32px;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-cta-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-3px);
+    }
+
+    /* Trust micro-row below buttons */
+    .cta-trust {
+      display: flex; align-items: center; gap: 28px;
+    }
+    .cta-trust-item {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .cta-trust-item svg { flex-shrink: 0; opacity: 0.80; }
+    .cta-trust-sep { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.30); }
+
+
+    /* ══════════════════════════════════════
+       FULL FOOTER
+    ══════════════════════════════════════ */
+    .site-footer {
+      position: relative;
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Blueprint grid — very faint, same 60px as every section */
+    .site-footer::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,109,235,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,109,235,0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Left-side blue glow */
+    .footer-glow {
+      position: absolute; bottom: -80px; left: -100px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(30,109,235,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Top accent bar — full width */
+    .footer-top-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, rgba(30,109,235,0.30) 50%, transparent 100%);
+    }
+
+    /* ── Main footer body ── */
+    .footer-body {
+      position: relative; z-index: 2;
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 80px var(--pad-x) 64px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+      gap: 56px;
+    }
+
+    /* ── Column 1: Brand ── */
+    .footer-brand { display: flex; flex-direction: column; gap: 0; }
+
+    .footer-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; margin-bottom: 24px;
+    }
+    .footer-logo-mark {
+      width: 38px; height: 38px;
+      background: var(--blue);
+      clip-path: polygon(0 100%,50% 0,100% 100%,80% 100%,50% 30%,20% 100%);
+      flex-shrink: 0;
+    }
+    .footer-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .footer-logo-name {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--white);
+    }
+    .footer-logo-tag {
+      font-family: var(--font-mono);
+      font-size: 9px; letter-spacing: 0.20em;
+      color: var(--blue); text-transform: uppercase; margin-top: 3px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px; font-weight: 300; line-height: 1.78;
+      color: var(--text-muted); margin-bottom: 28px;
+      max-width: 280px;
+    }
+
+    /* Certification badges row */
+    .footer-certs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .footer-cert {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(30,109,235,0.10);
+      border: 1px solid var(--border-blue);
+      border-radius: 3px; padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--blue);
+    }
+    .footer-cert-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+
+    /* Social icons */
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: var(--text-muted);
+      transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+    .footer-social-link:hover {
+      background: var(--blue); border-color: var(--blue);
+      color: var(--white); transform: translateY(-2px);
+    }
+    .footer-social-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ── Shared column heading ── */
+    .footer-col-heading {
+      font-family: var(--font-display);
+      font-size: 13px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    /* Blue underline accent on heading */
+    .footer-col-heading::after {
+      content: '';
+      position: absolute; bottom: -1px; left: 0;
+      width: 28px; height: 2px; background: var(--blue);
+    }
+
+    /* ── Column 2 & 3: Link lists ── */
+    .footer-links-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+    }
+    .footer-links-list li a {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 300; line-height: 1.5;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .footer-links-list li a:hover { color: var(--blue); gap: 12px; }
+    .footer-links-list li a svg { flex-shrink: 0; opacity: 0.5; transition: opacity 0.2s; }
+    .footer-links-list li a:hover svg { opacity: 1; }
+
+    /* ── Column 4: Contact ── */
+    .footer-contact-list {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .footer-contact-icon {
+      width: 34px; height: 34px; flex-shrink: 0;
+      background: var(--blue-subtle);
+      border: 1px solid var(--border-blue);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .footer-contact-item:hover .footer-contact-icon {
+      background: rgba(30,109,235,0.20);
+      border-color: rgba(30,109,235,0.55);
+    }
+    .footer-contact-icon svg { width: 15px; height: 15px; color: var(--blue); }
+
+    .footer-contact-detail { display: flex; flex-direction: column; gap: 2px; }
+    .footer-contact-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 2px;
+    }
+    .footer-contact-value {
+      font-size: 14px; font-weight: 400; line-height: 1.55;
+      color: var(--text-body);
+    }
+    .footer-contact-value a {
+      color: inherit; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-contact-value a:hover { color: var(--blue); }
+
+    /* ── Footer bottom bar ── */
+    .footer-bottom {
+      position: relative; z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 22px var(--pad-x);
+    }
+    .footer-bottom-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .footer-copy span { color: var(--blue); }
+
+    .footer-legal-links {
+      display: flex; align-items: center; gap: 20px;
+    }
+    .footer-legal-links a {
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-legal-links a:hover { color: var(--blue); }
+
+    .footer-back-top {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--blue); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-back-top:hover { color: #5BA4FF; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       STICKY NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+
+      <a href="#hero" class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <span class="logo-name">Hallel</span>
+          <span class="logo-tag">Engineering Ltd.</span>
+        </div>
+      </a>
+
+            <ul class="nav-links">
+        <li><a href="#hero"     class="active" id="nav-home">Home</a></li>
+        <li><a href="hallel-engineering-about-page.html" id="nav-about">About</a></li>
+        <li><a href="hallel-engineering-services-page.html" id="nav-services">Services</a></li>
+        <li><a href="hallel-engineering-projects-page.html">Projects</a></li>
+        <li><a href="hallel-engineering.html#testimonials" id="nav-testi">Testimonials</a></li>
+        <li><a href="hallel-engineering-contact-page.html" class="nav-cta">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════
+       HERO SECTION
+  ══════════════════════════════ -->
+  <section class="hero" id="hero">
+
+    <div class="hero-bg"></div>
+    <div class="hero-overlay-1"></div>
+    <div class="hero-overlay-2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-accent-bar"></div>
+
+    <div class="hero-content">
+
+      <!-- LEFT: Headline + CTAs -->
+      <div class="hero-left">
+
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span class="hero-badge-text">ISO 9001 Certified · Est. 2002</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Building
+          <span class="accent">Excellence</span>
+          in Construction &amp; Civil Engineering
+        </h1>
+
+        <div class="hero-divider">
+          <div class="hero-divider-line"></div>
+          <div class="hero-divider-dot"></div>
+        </div>
+
+        <p class="hero-body">
+          Delivering reliable, high-quality engineering solutions with precision,
+          safety, and expertise. From groundwork to skyline — we engineer the future.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" class="icon">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Request a Quote
+          </a>
+          <a href="#" class="btn btn-secondary">
+            Start Your Project
+            <svg width="15" height="15" viewBox="0 0 24 24" class="icon">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-number">22<span>+</span></span>
+            <span class="trust-label">Years Active</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-number">400<span>+</span></span>
+            <span class="trust-label">Projects Done</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-number">98<span>%</span></span>
+            <span class="trust-label">Client Satisfaction</span>
+          </div>
+        </div>
+
+      </div><!-- /hero-left -->
+
+      <!-- RIGHT: Stat cards -->
+      <div class="hero-right">
+
+        <div class="stat-card">
+          <div class="stat-card-label">Active Projects</div>
+          <div class="stat-card-value">34</div>
+          <div class="stat-card-sub">Across 9 states nationwide</div>
+          <div class="stat-card-bar"><div class="stat-card-fill" style="width:78%"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-label">Project Completion Rate</div>
+          <div class="stat-card-value">98%</div>
+          <div class="stat-card-sub">On-time delivery record</div>
+          <div class="stat-card-bar"><div class="stat-card-fill" style="width:98%"></div></div>
+        </div>
+
+        <div class="hero-floating-tag">
+          <div class="tag-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="tag-text">
+            <strong>Safety First Policy</strong>
+            <span>Zero LTI record — 5 years</span>
+          </div>
+        </div>
+
+        <div class="hero-floating-tag">
+          <div class="tag-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <div class="tag-text">
+            <strong>Award-Winning Design</strong>
+            <span>COREN &amp; NIA Recognised</span>
+          </div>
+        </div>
+
+      </div><!-- /hero-right -->
+
+    </div><!-- /hero-content -->
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- Bottom service bar -->
+    <div class="hero-bottom-bar">
+      <div class="bottom-bar-inner">
+        <div class="service-tags">
+          <div class="service-tag"><div class="service-tag-dot"></div>Structural Engineering</div>
+          <div class="service-tag"><div class="service-tag-dot"></div>Road &amp; Infrastructure</div>
+          <div class="service-tag"><div class="service-tag-dot"></div>Building Construction</div>
+          <div class="service-tag"><div class="service-tag-dot"></div>Project Management</div>
+          <div class="service-tag"><div class="service-tag-dot"></div>Environmental Services</div>
+        </div>
+        <div class="bottom-bar-divider"></div>
+        <a href="hallel-engineering-services-page.html" class="bottom-bar-cta">
+          View All Services
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </section><!-- /hero -->
+
+
+  <!-- ══════════════════════════════
+       SECTION BRIDGE
+  ══════════════════════════════ -->
+  <div class="section-bridge">
+    <div class="bridge-inner">
+      <div class="bridge-breadcrumb">
+        <span>Home</span>
+        <span class="bridge-sep">/</span>
+        <span class="bridge-current">About Us</span>
+      </div>
+      <a href="#about" class="bridge-link">
+        Discover Our Story
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════ -->
+  <section class="about" id="about">
+
+    <div class="about-grid-overlay"></div>
+    <div class="about-top-line"></div>
+    <div class="about-glow"></div>
+
+    <div class="about-inner">
+
+      <!-- LEFT: Image -->
+      <div class="about-image-col reveal-left">
+
+        <div class="about-img-frame">
+          <img
+            src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=900&q=80&auto=format&fit=crop"
+            alt="Hallel Engineering — civil engineering team on site"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Blueprint corner brackets (outside frame overflow) -->
+        <div class="about-bracket-tl"></div>
+        <div class="about-bracket-br"></div>
+
+        <!-- Experience pill (over image bottom-left) -->
+        <div class="about-exp-pill">
+          <div class="exp-pill-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8"  y1="2" x2="8"  y2="6"/>
+              <line x1="3"  y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="exp-pill-text">
+            <strong>22<span>+</span></strong>
+            <em>Years of Experience</em>
+          </div>
+        </div>
+
+        <!-- ISO badge (right of image, outside frame) -->
+        <div class="about-cert-badge">
+          <svg class="cert-badge-icon icon" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          <span class="cert-badge-label">ISO<br>9001</span>
+        </div>
+
+        <!-- Thumbnail (bottom-right bleed) -->
+        <div class="about-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=300&q=80&auto=format&fit=crop"
+            alt="Construction site"
+            loading="lazy"
+          />
+        </div>
+
+      </div><!-- /about-image-col -->
+
+
+      <!-- RIGHT: Text -->
+      <div class="about-text-col">
+
+        <div class="section-eyebrow reveal">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Who We Are</span>
+        </div>
+
+        <h2 class="section-title reveal">
+          About <span class="accent">Hallel</span><br>Engineering
+        </h2>
+
+        <div class="title-divider reveal"></div>
+
+        <p class="about-body reveal">
+          Since 2002, <strong>Hallel Engineering Ltd.</strong> has been a trusted name
+          in Nigeria's civil engineering and construction landscape. With over two decades
+          of hands-on expertise, we have delivered infrastructure that endures — from road
+          networks and drainage systems to commercial buildings and industrial facilities.
+        </p>
+
+        <p class="about-body reveal">
+          Our work is guided by a commitment to <strong>engineering excellence, safety,
+          and client satisfaction</strong>. We bring together certified professionals,
+          modern equipment, and proven methodologies to ensure every project is delivered
+          on time, within budget, and to the highest standard.
+        </p>
+
+        <ul class="about-features">
+          <li class="reveal">
+            <div class="feature-check">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E6DEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            COREN-registered engineers and CORBON-certified builders
+          </li>
+          <li class="reveal">
+            <div class="feature-check">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E6DEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Full project lifecycle management — from design to commissioning
+          </li>
+          <li class="reveal">
+            <div class="feature-check">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E6DEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Active across government, commercial, and private sectors
+          </li>
+          <li class="reveal">
+            <div class="feature-check">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E6DEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Zero lost-time injury record — 5 consecutive years
+          </li>
+        </ul>
+
+        <!-- Stats -->
+        <div class="about-stats reveal" id="about-stats">
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <svg class="stat-icon icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number" data-target="22" data-suffix="+">22<span class="unit">+</span></div>
+              <div class="stat-label">Years of<br>Experience</div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <svg class="stat-icon icon" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number" data-target="400" data-suffix="+">400<span class="unit">+</span></div>
+              <div class="stat-label">Projects<br>Completed</div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <svg class="stat-icon icon" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-number" data-target="85" data-suffix="+">85<span class="unit">+</span></div>
+              <div class="stat-label">Qualified<br>Engineers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About CTAs -->
+        <div class="about-actions reveal">
+          <a href="#" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" class="icon">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Our Full Story
+          </a>
+          <a href="#" class="btn btn-ghost">
+            View Projects
+            <svg width="14" height="14" viewBox="0 0 24 24" class="icon">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <div class="iso-tag">
+            <div class="iso-tag-dot"></div>
+            <span class="iso-tag-text">ISO 9001 Certified</span>
+          </div>
+        </div>
+
+      </div><!-- /about-text-col -->
+
+    </div><!-- /about-inner -->
+  </section><!-- /about -->
+
+
+  <!-- ══════════════════════════════
+       BRIDGE: About → Services
+  ══════════════════════════════ -->
+  <div class="section-bridge">
+    <div class="bridge-inner">
+      <div class="bridge-breadcrumb">
+        <span>Home</span>
+        <span class="bridge-sep">/</span>
+        <span>About Us</span>
+        <span class="bridge-sep">/</span>
+        <span class="bridge-current">Services</span>
+      </div>
+      <a href="#services" class="bridge-link">
+        Explore All Services
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       SERVICES SECTION
+  ══════════════════════════════ -->
+  <section class="services" id="services">
+
+    <div class="services-grid-overlay"></div>
+    <div class="services-glow"></div>
+
+    <div class="services-inner">
+
+      <!-- Section Header -->
+      <div class="services-header reveal">
+
+        <div class="services-header-left">
+          <div class="services-eyebrow">
+            <div class="services-eyebrow-line"></div>
+            <span class="services-eyebrow-text">What We Do</span>
+          </div>
+          <h2 class="services-title">
+            Our Core <span class="accent">Services</span>
+          </h2>
+          <p class="services-subtitle">
+            From marine infrastructure to precision steel fabrication, we deliver
+            comprehensive civil engineering solutions engineered for longevity,
+            safety, and performance.
+          </p>
+        </div>
+
+        <a href="hallel-engineering-services-page.html" class="services-header-cta">
+          View Full Service List
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+
+      </div><!-- /services-header -->
+
+
+      <!-- 3×2 Card Grid -->
+      <div class="services-cards">
+
+        <!-- Card 1 — Jetties & Shore-wall -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">01</span>
+          <div class="svc-icon-wrap">
+            <!-- Pier / dock icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <line x1="3"  y1="8"  x2="21" y2="8"/>
+              <line x1="6"  y1="8"  x2="6"  y2="20"/>
+              <line x1="12" y1="8"  x2="12" y2="20"/>
+              <line x1="18" y1="8"  x2="18" y2="20"/>
+              <path d="M3 20 Q5 17 7 20 Q9 23 11 20 Q13 17 15 20 Q17 23 19 20 Q21 17 23 20"/>
+              <line x1="2"  y1="5"  x2="22" y2="5"/>
+            </svg>
+          </div>
+          <div class="svc-title">Design &amp; Construction of Jetties &amp; Shore-walls</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Expert planning, structural design, and construction of marine jetties,
+            wharves, and reinforced shore-wall systems built to withstand tidal forces
+            and heavy operational loads.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 2 — Welding & Steel Fabrication -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">02</span>
+          <div class="svc-icon-wrap">
+            <!-- Welding / torch icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <path d="M14.5 2.5 L19 7 L8 18 L3 19 L4 14 Z"/>
+              <line x1="12" y1="5"  x2="17" y2="10"/>
+              <line x1="19" y1="14" x2="22" y2="17"/>
+              <line x1="20" y1="13" x2="23" y2="16"/>
+              <circle cx="20.5" cy="15.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="svc-title">Welding &amp; Steel Fabrication</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Precision welding and structural steel fabrication for bridges, platforms,
+            industrial frames, and custom assemblies, executed to international
+            quality and safety standards.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 3 — Erosion Control -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">03</span>
+          <div class="svc-icon-wrap">
+            <!-- Layers / terrain icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <polygon points="12 2 22 8.5 12 15 2 8.5"/>
+              <polyline points="2 15 12 21.5 22 15"/>
+              <polyline points="2 11.5 12 18 22 11.5"/>
+            </svg>
+          </div>
+          <div class="svc-title">Erosion Control</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Comprehensive erosion management solutions including slope stabilisation,
+            retaining structures, and vegetation reinforcement to safeguard land,
+            property, and critical infrastructure.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 4 — Shore-line Protection -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">04</span>
+          <div class="svc-icon-wrap">
+            <!-- Shield + wave icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M4 17 Q6 14 8 17 Q10 20 12 17 Q14 14 16 17 Q18 20 20 17"/>
+            </svg>
+          </div>
+          <div class="svc-title">Shore-line Protection</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Installation of rip-rap rock armour and geo-textile materials to defend
+            coastlines, riverbanks, and waterways against wave action, scouring,
+            and long-term erosive forces.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 5 — Drainage Systems -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">05</span>
+          <div class="svc-icon-wrap">
+            <!-- Flow / channel icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <path d="M3 6 L21 6"/>
+              <path d="M5 6 L5 18 Q5 20 7 20 L17 20 Q19 20 19 18 L19 6"/>
+              <line x1="9"  y1="10" x2="9"  y2="16"/>
+              <line x1="12" y1="10" x2="12" y2="16"/>
+              <line x1="15" y1="10" x2="15" y2="16"/>
+            </svg>
+          </div>
+          <div class="svc-title">Drainage Systems</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Design and construction of surface and sub-surface drainage networks —
+            open channels, culverts, storm sewers, and retention basins — engineered
+            to manage flood risk and water runoff efficiently.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 6 — Steel Sheet Pipe Wall Rehabilitation -->
+        <div class="svc-card reveal">
+          <span class="svc-card-num">06</span>
+          <div class="svc-icon-wrap">
+            <!-- Pipe / cylinder icon -->
+            <svg class="svc-icon" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5 L3 19 Q3 22 12 22 Q21 22 21 19 L21 5"/>
+              <line x1="3"  y1="12" x2="21" y2="12"/>
+              <line x1="7"  y1="5.5" x2="7"  y2="21.5"/>
+              <line x1="17" y1="5.5" x2="17" y2="21.5"/>
+            </svg>
+          </div>
+          <div class="svc-title">Steel Sheet Pipe Wall Rehabilitation</div>
+          <div class="svc-divider"></div>
+          <p class="svc-desc">
+            Structural assessment, repair, and full rehabilitation of deteriorated
+            steel sheet-pile walls and pipeline systems, restoring load capacity and
+            extending service life with proven techniques.
+          </p>
+          <a href="#" class="svc-link">
+            Learn More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+      </div><!-- /services-cards -->
+
+    </div><!-- /services-inner -->
+  </section><!-- /services -->
+
+
+  <!-- ══════════════════════════════
+       BRIDGE: Services → Why Choose Us
+  ══════════════════════════════ -->
+  <div class="section-bridge">
+    <div class="bridge-inner">
+      <div class="bridge-breadcrumb">
+        <span>Home</span>
+        <span class="bridge-sep">/</span>
+        <span>Services</span>
+        <span class="bridge-sep">/</span>
+        <span class="bridge-current">Why Choose Us</span>
+      </div>
+      <a href="#why" class="bridge-link">
+        Our Commitments
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       WHY CHOOSE US SECTION
+  ══════════════════════════════ -->
+  <section class="why" id="why">
+
+    <div class="why-top-line"></div>
+    <div class="why-grid-overlay"></div>
+    <div class="why-glow"></div>
+
+    <div class="why-inner">
+
+      <!-- Section Header — centred -->
+      <div class="why-header reveal">
+        <div class="why-eyebrow">
+          <div class="why-eyebrow-line"></div>
+          <span class="why-eyebrow-text">Our Edge</span>
+          <div class="why-eyebrow-line"></div>
+        </div>
+        <h2 class="why-title">
+          Why Choose <span class="accent">Hallel</span>
+        </h2>
+        <p class="why-subtitle">
+          We bring more than experience to every project — we bring commitment,
+          craftsmanship, and round-the-clock dedication to every client we serve.
+        </p>
+      </div>
+
+
+      <!-- 3 Horizontal Feature Blocks -->
+      <div class="why-features">
+
+        <!-- Block 1 — Skilled Professionals -->
+        <div class="why-block reveal">
+          <span class="why-block-num">01</span>
+
+          <div class="why-icon-wrap">
+            <!-- Hard-hat / engineer icon -->
+            <svg class="why-icon" viewBox="0 0 24 24">
+              <path d="M2 18h20"/>
+              <path d="M12 3 C7 3 4 7 4 11 L4 14 L20 14 L20 11 C20 7 17 3 12 3Z"/>
+              <path d="M12 3 L12 8"/>
+              <path d="M8 8 Q10 6 12 8 Q14 6 16 8"/>
+            </svg>
+          </div>
+
+          <div class="why-block-title">Skilled Professionals</div>
+          <div class="why-block-divider"></div>
+          <p class="why-block-desc">
+            Our team comprises COREN-registered engineers, certified builders, and
+            specialist technicians with decades of combined field experience across
+            marine, structural, and civil disciplines. Every project is led by
+            qualified professionals who deliver with rigour and accountability.
+          </p>
+        </div>
+
+        <!-- Block 2 — Superior Craftsmanship -->
+        <div class="why-block reveal">
+          <span class="why-block-num">02</span>
+
+          <div class="why-icon-wrap">
+            <!-- Award / medal icon -->
+            <svg class="why-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="9" r="6"/>
+              <polyline points="9 14.2 9 22 12 20 15 22 15 14.2"/>
+              <line x1="12" y1="6" x2="12" y2="9"/>
+              <line x1="12" y1="9" x2="14.5" y2="11"/>
+            </svg>
+          </div>
+
+          <div class="why-block-title">Superior Craftsmanship</div>
+          <div class="why-block-divider"></div>
+          <p class="why-block-desc">
+            From precise steel fabrication to robust marine construction, we hold
+            ourselves to the highest standards of workmanship on every contract.
+            Our ISO 9001 certified processes guarantee that quality is not a
+            checkpoint — it is built into every phase of delivery.
+          </p>
+        </div>
+
+        <!-- Block 3 — 24/7 Support -->
+        <div class="why-block reveal">
+          <span class="why-block-num">03</span>
+
+          <div class="why-icon-wrap">
+            <!-- Clock / 24h icon -->
+            <svg class="why-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16.5 14.5"/>
+              <line x1="2" y1="12" x2="4" y2="12"/>
+              <line x1="20" y1="12" x2="22" y2="12"/>
+              <line x1="12" y1="2" x2="12" y2="4"/>
+            </svg>
+          </div>
+
+          <div class="why-block-title">24/7 Support Available</div>
+          <div class="why-block-divider"></div>
+          <p class="why-block-desc">
+            Construction doesn't pause, and neither do we. Our dedicated support
+            team is available around the clock to address site queries, coordinate
+            urgent responses, and keep your project on schedule — because your
+            timeline is our responsibility.
+          </p>
+        </div>
+
+      </div><!-- /why-features -->
+
+
+      <!-- Bottom CTA / Trust Strip -->
+      <div class="why-cta-strip reveal">
+        <a href="#" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Request a Quote
+        </a>
+
+        <div class="why-cta-divider"></div>
+
+        <div class="why-badge">
+          <div class="why-badge-dot"></div>
+          <span class="why-badge-text">ISO 9001 Certified</span>
+        </div>
+        <div class="why-badge">
+          <div class="why-badge-dot"></div>
+          <span class="why-badge-text">COREN Registered</span>
+        </div>
+        <div class="why-badge">
+          <div class="why-badge-dot"></div>
+          <span class="why-badge-text">22+ Years Experience</span>
+        </div>
+
+      </div><!-- /why-cta-strip -->
+
+    </div><!-- /why-inner -->
+  </section><!-- /why -->
+
+
+  <!-- ══════════════════════════════
+       BRIDGE: Why Choose Us → Projects
+  ══════════════════════════════ -->
+  <div class="section-bridge">
+    <div class="bridge-inner">
+      <div class="bridge-breadcrumb">
+        <span>Home</span>
+        <span class="bridge-sep">/</span>
+        <span>Services</span>
+        <span class="bridge-sep">/</span>
+        <span class="bridge-current">Featured Projects</span>
+      </div>
+      <a href="#projects" class="bridge-link">
+        View All Projects
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       FEATURED PROJECTS SECTION
+  ══════════════════════════════ -->
+  <section class="projects" id="projects">
+
+    <div class="projects-grid-overlay"></div>
+    <div class="projects-glow"></div>
+
+    <div class="projects-inner">
+
+      <!-- Header -->
+      <div class="projects-header reveal">
+        <div class="projects-header-left">
+          <div class="projects-eyebrow">
+            <div class="projects-eyebrow-line"></div>
+            <span class="projects-eyebrow-text">Our Portfolio</span>
+          </div>
+          <h2 class="projects-title">
+            Featured <span class="accent">Projects</span>
+          </h2>
+          <p class="projects-subtitle">
+            A selection of landmark projects that showcase our technical depth,
+            precision delivery, and commitment to lasting infrastructure across
+            Nigeria and beyond.
+          </p>
+        </div>
+        <a href="hallel-engineering-projects-page.html" class="projects-header-cta">
+          View All Projects
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
+
+      <!-- Project Grid -->
+      <div class="projects-grid">
+
+        <!-- Card 1 — HERO (tall, left column) -->
+        <div class="proj-card proj-card--hero reveal">
+          <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1590846083693-f23fdede3a7e?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="proj-overlay"></div>
+          <div class="proj-content">
+            <div class="proj-tag"><div class="proj-tag-dot"></div>Marine Infrastructure</div>
+            <div class="proj-name">Bonny River Jetty &amp; Shore-Wall Construction</div>
+            <div class="proj-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Port Harcourt, Rivers State
+            </div>
+            <div class="proj-divider"></div>
+            <p class="proj-desc">
+              Design and full construction of a 120-metre reinforced concrete jetty with integrated
+              shore-wall protection, serving an upstream oil services facility. Delivered on schedule
+              despite tidal and weather constraints.
+            </p>
+            <a href="#" class="proj-link">
+              View Project
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 — Standard (top-centre) -->
+        <div class="proj-card reveal">
+          <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="proj-overlay"></div>
+          <div class="proj-content">
+            <div class="proj-tag"><div class="proj-tag-dot"></div>Steel Fabrication</div>
+            <div class="proj-name">Onne Tank Farm Steel Structure</div>
+            <div class="proj-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Onne, Rivers State
+            </div>
+            <div class="proj-divider"></div>
+            <p class="proj-desc">
+              Precision fabrication and installation of structural steel frames, walkways,
+              and access platforms for a petroleum tank farm complex.
+            </p>
+            <a href="#" class="proj-link">
+              View Project
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 — Standard (top-right) -->
+        <div class="proj-card reveal">
+          <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=900&q=80&auto=format&fit=crop')"></div>
+          <div class="proj-overlay"></div>
+          <div class="proj-content">
+            <div class="proj-tag"><div class="proj-tag-dot"></div>Erosion Control</div>
+            <div class="proj-name">Aba Road Slope Stabilisation</div>
+            <div class="proj-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Abia State, Nigeria
+            </div>
+            <div class="proj-divider"></div>
+            <p class="proj-desc">
+              Geo-textile reinforced slope stabilisation and retaining wall system protecting
+              a 2.4km arterial road corridor from active gully erosion.
+            </p>
+            <a href="#" class="proj-link">
+              View Project
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 — WIDE (bottom, col 2–3) -->
+        <div class="proj-card proj-card--wide reveal">
+          <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=1400&q=80&auto=format&fit=crop'); background-position: center 60%;"></div>
+          <div class="proj-overlay"></div>
+          <div class="proj-content">
+            <div class="proj-tag"><div class="proj-tag-dot"></div>Drainage &amp; Civil Works</div>
+            <div class="proj-name">Trans-Amadi Industrial Drainage Network</div>
+            <div class="proj-location">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Trans-Amadi, Port Harcourt
+            </div>
+            <div class="proj-divider"></div>
+            <p class="proj-desc">
+              Construction of a 3.8km primary and secondary drainage network with culverts,
+              silt traps, and storm retention basins for a major industrial estate — reducing
+              seasonal flooding incidence by over 85%.
+            </p>
+            <a href="#" class="proj-link">
+              View Project
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /projects-grid -->
+
+
+      <!-- Bottom CTA -->
+      <div class="projects-cta reveal">
+        <a href="#" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+          </svg>
+          View All Projects
+        </a>
+        <a href="#" class="btn btn-ghost">
+          Request a Quote
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
+    </div><!-- /projects-inner -->
+  </section><!-- /projects -->
+
+
+  <!-- ══════════════════════════════
+       BRIDGE: Projects → Testimonials
+  ══════════════════════════════ -->
+  <div class="section-bridge">
+    <div class="bridge-inner">
+      <div class="bridge-breadcrumb">
+        <span>Home</span>
+        <span class="bridge-sep">/</span>
+        <span>Projects</span>
+        <span class="bridge-sep">/</span>
+        <span class="bridge-current">Testimonials</span>
+      </div>
+      <a href="#testimonials" class="bridge-link">
+        Client Voices
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       TESTIMONIALS SECTION
+  ══════════════════════════════ -->
+  <section class="testi" id="testimonials">
+
+    <div class="testi-top-line"></div>
+    <div class="testi-grid-overlay"></div>
+    <div class="testi-glow"></div>
+    <div class="testi-watermark">"</div>
+
+    <div class="testi-inner">
+
+      <!-- Centred header -->
+      <div class="testi-header reveal">
+        <div class="testi-eyebrow">
+          <div class="testi-eyebrow-line"></div>
+          <span class="testi-eyebrow-text">Client Voices</span>
+          <div class="testi-eyebrow-line"></div>
+        </div>
+        <h2 class="testi-title">
+          What Our <span class="accent">Clients</span> Say
+        </h2>
+        <p class="testi-subtitle">
+          Our projects speak for themselves — but so do the people we work with.
+          Here's what clients across sectors say about partnering with Hallel Engineering.
+        </p>
+      </div>
+
+
+      <!-- 3-Column Testimonial Cards -->
+      <div class="testi-cards">
+
+        <!-- Card 1 -->
+        <div class="testi-card reveal">
+          <!-- Quote icon -->
+          <div class="testi-quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <!-- 5 stars -->
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+
+          <p class="testi-text">
+            "Hallel Engineering delivered our jetty project with outstanding precision.
+            The team was professional from the first site meeting through to final
+            commissioning. Their attention to structural detail and commitment to our
+            timeline gave us absolute confidence throughout. We would not hesitate to
+            engage them again."
+          </p>
+
+          <div class="testi-card-divider"></div>
+
+          <div class="testi-client">
+            <div class="testi-avatar">EO</div>
+            <div class="testi-client-info">
+              <span class="testi-client-name">Engr. Emmanuel Okafor</span>
+              <span class="testi-client-role">Project Director · SPDC Nigeria</span>
+            </div>
+            <div class="testi-verified">
+              <div class="testi-verified-dot"></div>
+              Verified
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="testi-card reveal">
+          <div class="testi-quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <!-- 5 stars -->
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+
+          <p class="testi-text">
+            "The erosion control works Hallel executed along our access road exceeded
+            expectations. In three years since completion, we have had zero failure
+            incidents — remarkable given the soil conditions in that corridor. Their
+            geo-textile expertise is genuinely world-class."
+          </p>
+
+          <div class="testi-card-divider"></div>
+
+          <div class="testi-client">
+            <div class="testi-avatar">NA</div>
+            <div class="testi-client-info">
+              <span class="testi-client-name">Mrs. Ngozi Adekunle</span>
+              <span class="testi-client-role">Head of Infrastructure · Niger Delta Dev. Commission</span>
+            </div>
+            <div class="testi-verified">
+              <div class="testi-verified-dot"></div>
+              Verified
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="testi-card reveal">
+          <div class="testi-quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <!-- 5 stars -->
+          <div class="testi-stars">
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="testi-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+
+          <p class="testi-text">
+            "We engaged Hallel for drainage infrastructure across our industrial estate
+            and the results have been transformative. Flooding that crippled operations
+            every wet season is now a thing of the past. Their team was responsive,
+            safety-conscious, and technically superb throughout the engagement."
+          </p>
+
+          <div class="testi-card-divider"></div>
+
+          <div class="testi-client">
+            <div class="testi-avatar">CI</div>
+            <div class="testi-client-info">
+              <span class="testi-client-name">Chief Charles Ikenna</span>
+              <span class="testi-client-role">Managing Director · Trans-Amadi Industries Ltd</span>
+            </div>
+            <div class="testi-verified">
+              <div class="testi-verified-dot"></div>
+              Verified
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /testi-cards -->
+
+
+      <!-- Trust Summary Bar -->
+      <div class="testi-trust-bar reveal">
+
+        <div class="testi-trust-item">
+          <div class="testi-trust-value">98<span>%</span></div>
+          <div class="testi-trust-stars">
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="testi-trust-label">Client Satisfaction Rate</div>
+        </div>
+
+        <div class="testi-trust-item">
+          <div class="testi-trust-value">400<span>+</span></div>
+          <div class="testi-trust-stars">
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="testi-trust-label">Projects Successfully Delivered</div>
+        </div>
+
+        <div class="testi-trust-item">
+          <div class="testi-trust-value">5.0<span>/5</span></div>
+          <div class="testi-trust-stars">
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="testi-trust-label">Average Client Rating</div>
+        </div>
+
+        <div class="testi-trust-item">
+          <div class="testi-trust-value">22<span>+</span></div>
+          <div class="testi-trust-stars">
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="tts" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="testi-trust-label">Years of Trusted Service</div>
+        </div>
+
+      </div><!-- /testi-trust-bar -->
+
+    </div><!-- /testi-inner -->
+  </section><!-- /testimonials -->
+
+
+  <!-- ══════════════════════════════
+       CONTACT CTA SECTION
+  ══════════════════════════════ -->
+  <section class="cta-section" id="contact">
+
+    <!-- Layered backgrounds -->
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-grid"></div>
+    <div class="cta-lines"></div>
+    <div class="cta-burst"></div>
+    <div class="cta-bracket-tl"></div>
+    <div class="cta-bracket-br"></div>
+
+    <div class="cta-inner">
+
+      <!-- Eyebrow badge -->
+      <div class="cta-badge reveal">
+        <div class="cta-badge-dot"></div>
+        <span class="cta-badge-text">ISO 9001 Certified · Est. 2002 · 22+ Years</span>
+      </div>
+
+      <!-- Main headline -->
+      <h2 class="cta-headline reveal">
+        Start Your Next<br>
+        <span class="cta-accent">Engineering Project</span><br>
+        With Us
+      </h2>
+
+      <!-- Divider -->
+      <div class="cta-divider reveal">
+        <div class="cta-divider-line"></div>
+        <div class="cta-divider-dot"></div>
+        <div class="cta-divider-line"></div>
+      </div>
+
+      <!-- Support text -->
+      <p class="cta-body reveal">
+        From feasibility through to final commissioning — Hallel Engineering brings
+        proven expertise, certified professionals, and an unwavering commitment to
+        quality to every project we undertake. Let's build something that lasts.
+      </p>
+
+      <!-- Buttons -->
+      <div class="cta-actions reveal">
+        <a href="#" class="btn-cta-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Request a Quote
+        </a>
+        <a href="#" class="btn-cta-secondary">
+          Call Us Today
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Trust micro-row -->
+      <div class="cta-trust reveal">
+        <div class="cta-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          Safety First — Zero LTI Record
+        </div>
+        <div class="cta-trust-sep"></div>
+        <div class="cta-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          On-Time Delivery Guaranteed
+        </div>
+        <div class="cta-trust-sep"></div>
+        <div class="cta-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          85+ Qualified Engineers
+        </div>
+        <div class="cta-trust-sep"></div>
+        <div class="cta-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+          COREN &amp; NIA Recognised
+        </div>
+      </div>
+
+    </div><!-- /cta-inner -->
+  </section><!-- /cta-section -->
+
+
+  <!-- ══════════════════════════════
+       FULL SITE FOOTER
+  ══════════════════════════════ -->
+  <footer class="site-footer">
+
+    <div class="footer-glow"></div>
+    <div class="footer-top-bar"></div>
+
+    <!-- ── Main 4-column body ── -->
+    <div class="footer-body">
+
+      <!-- Column 1: Brand + About + Social -->
+      <div class="footer-brand">
+
+        <a href="#hero" class="footer-logo">
+          <div class="footer-logo-mark"></div>
+          <div class="footer-logo-text">
+            <span class="footer-logo-name">Hallel</span>
+            <span class="footer-logo-tag">Engineering Ltd.</span>
+          </div>
+        </a>
+
+        <p class="footer-brand-desc">
+          Nigeria's trusted civil engineering and construction partner since 2002.
+          Delivering precision infrastructure across marine, structural, and
+          environmental disciplines — built to last.
+        </p>
+
+        <div class="footer-certs">
+          <div class="footer-cert"><div class="footer-cert-dot"></div>ISO 9001</div>
+          <div class="footer-cert"><div class="footer-cert-dot"></div>COREN Reg.</div>
+          <div class="footer-cert"><div class="footer-cert-dot"></div>CORBON Cert.</div>
+          <div class="footer-cert"><div class="footer-cert-dot"></div>NIA Member</div>
+        </div>
+
+        <!-- Social icons -->
+        <div class="footer-social">
+
+          <!-- Facebook -->
+          <a href="#" class="footer-social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+
+          <!-- Twitter / X -->
+          <a href="#" class="footer-social-link" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="#" class="footer-social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/2348033213581" class="footer-social-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div><!-- /footer-brand -->
+
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <div class="footer-col-heading">Quick Links</div>
+        <ul class="footer-links-list">
+          <li>
+            <a href="#hero">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#about">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Our Services
+            </a>
+          </li>
+          <li>
+            <a href="#projects">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Featured Projects
+            </a>
+          </li>
+          <li>
+            <a href="#why">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Why Choose Us
+            </a>
+          </li>
+          <li>
+            <a href="#testimonials">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Testimonials
+            </a>
+          </li>
+          <li>
+            <a href="#contact">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Contact Us
+            </a>
+          </li>
+        </ul>
+      </div><!-- /quick links -->
+
+
+      <!-- Column 3: Services -->
+      <div>
+        <div class="footer-col-heading">Our Services</div>
+        <ul class="footer-links-list">
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Jetties &amp; Shore-walls
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Welding &amp; Steel Fabrication
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Erosion Control
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Shore-line Protection
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Drainage Systems
+            </a>
+          </li>
+          <li>
+            <a href="#services">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              Pipe Wall Rehabilitation
+            </a>
+          </li>
+        </ul>
+      </div><!-- /services -->
+
+
+      <!-- Column 4: Contact Information -->
+      <div>
+        <div class="footer-col-heading">Contact Us</div>
+        <div class="footer-contact-list">
+
+          <!-- Phone 1 -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="footer-contact-detail">
+              <span class="footer-contact-label">Phone</span>
+              <div class="footer-contact-value">
+                <a href="tel:+2348033213581">+234 803 321 3581</a><br>
+                <a href="tel:+2348211118721">+234 821 111 8721</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="footer-contact-detail">
+              <span class="footer-contact-label">Email</span>
+              <div class="footer-contact-value">
+                <a href="/cdn-cgi/l/email-protection#3d555c515158516258535a545358584f54535a5149597d445c555252135e5250">hallel_engineeringltd<br>@yahoo.com</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="footer-contact-detail">
+              <span class="footer-contact-label">Address</span>
+              <div class="footer-contact-value">
+                7 Majaro Close, Sabo,<br>Ikorodu, Lagos State, Nigeria
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16.5 14.5"/>
+              </svg>
+            </div>
+            <div class="footer-contact-detail">
+              <span class="footer-contact-label">Support</span>
+              <div class="footer-contact-value">
+                24 / 7 — Always Available<br>
+                <span style="font-size:12px;color:var(--text-muted)">Mon – Sat: 7am – 8pm WAT</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /contact -->
+
+    </div><!-- /footer-body -->
+
+
+    <!-- ── Bottom bar ── -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+
+        <div class="footer-copy">
+          © 2024 <span>Hallel Engineering Ltd.</span> All Rights Reserved.
+        </div>
+
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Site Map</a>
+        </div>
+
+        <a href="#hero" class="footer-back-top">
+          Back to Top
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </a>
+
+      </div>
+    </div><!-- /footer-bottom -->
+
+  </footer>
+
+
+  <!-- ══════════════════════════════
+       SCRIPTS
+  ══════════════════════════════ -->
+
+  <!-- ══════════════════════════════
+       SCRIPTS
+  ══════════════════════════════ -->
+  <script>
+    /* ═══════════════════════════════════════════
+       1. NAVBAR — transparent on hero, frosted on scroll
+    ═══════════════════════════════════════════ */
+    const navbar          = document.getElementById('navbar');
+    const aboutSection    = document.getElementById('about');
+    const servicesSection = document.getElementById('services');
+    const navHome         = document.getElementById('nav-home');
+    const navServices     = document.getElementById('nav-services');
+    const navTesti        = document.getElementById('nav-testi');
+
+    function onScroll() {
+      const scrollY     = window.scrollY;
+      const svcTop      = servicesSection ? servicesSection.getBoundingClientRect().top : 9999;
+      const aboutTop    = aboutSection    ? aboutSection.getBoundingClientRect().top    : 9999;
+
+      navbar.classList.toggle('scrolled', scrollY > 40);
+
+      /* Active-link scroll spy — only for links that still exist in this page's nav */
+      if (navHome)     navHome.classList.toggle('active',     scrollY < 200);
+      if (navServices) navServices.classList.toggle('active', svcTop  <= 80);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+
+    /* ═══════════════════════════════════════════
+       2. SCROLL-REVEAL — bulletproof version
+       Immediately reveals elements already in viewport;
+       uses IntersectionObserver for the rest.
+    ═══════════════════════════════════════════ */
+    function revealEl(el) {
+      const delay = parseFloat(getComputedStyle(el).transitionDelay) * 1000 || 0;
+      setTimeout(() => el.classList.add('in'), delay);
+    }
+
+    function initReveal() {
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+      if (!revealEls.length) return;
+
+      /* Immediately reveal anything already visible in the viewport */
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          revealEl(el);
+        }
+      });
+
+      /* Watch the rest with IntersectionObserver */
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              revealEl(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => {
+          if (!el.classList.contains('in')) obs.observe(el);
+        });
+      } else {
+        /* Fallback: show everything immediately if no IntersectionObserver */
+        revealEls.forEach(el => el.classList.add('in'));
+      }
+    }
+
+    /* Run on DOM ready */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initReveal);
+    } else {
+      initReveal();
+    }
+
+    /* Also re-run on first scroll in case elements were offscreen initially */
+    let firstScroll = true;
+    window.addEventListener('scroll', () => {
+      if (firstScroll) { initReveal(); firstScroll = false; }
+    }, { passive: true });
+
+
+    /* ═══════════════════════════════════════════
+       3. ANIMATED STAT COUNTERS
+       Fires once when the about-stats grid enters viewport
+    ═══════════════════════════════════════════ */
+    const statsEl     = document.getElementById('about-stats');
+    let countersRun   = false;
+
+    if (statsEl && 'IntersectionObserver' in window) {
+      const statsObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !countersRun) {
+            countersRun = true;
+
+            const data = [
+              { target: 22,  suffix: '+' },
+              { target: 400, suffix: '+' },
+              { target: 85,  suffix: '+' },
+            ];
+
+            statsEl.querySelectorAll('.stat-number[data-target]').forEach((el, i) => {
+              const tgt    = parseInt(el.dataset.target, 10);
+              const sfx    = el.dataset.suffix || (data[i] ? data[i].suffix : '');
+              const target = tgt || (data[i] ? data[i].target : 0);
+              const suffix = sfx;
+              let startTs  = null;
+              const dur    = 1800;
+
+              function step(ts) {
+                if (!startTs) startTs = ts;
+                const pct   = Math.min((ts - startTs) / dur, 1);
+                const eased = 1 - Math.pow(1 - pct, 3);
+                el.innerHTML = Math.floor(eased * target) + '<span class="unit">' + suffix + '</span>';
+                if (pct < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+
+            statsObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.30 });
+
+      statsObs.observe(statsEl);
+    }
+  </script>
+
+</body>
+</html>

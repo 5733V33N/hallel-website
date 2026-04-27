@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Hallel Engineering Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════
+       RESET & DESIGN TOKENS
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1E6DEB;
+      --blue-dark:   #1455C0;
+      --blue-glow:   rgba(30,109,235,0.35);
+      --blue-subtle: rgba(30,109,235,0.08);
+      --white:       #FFFFFF;
+      --grey:        #6B7280;
+      --grey-muted:  rgba(255,255,255,0.55);
+      --charcoal:    #0D1117;
+      --surface:     #111827;
+      --surface-2:   #1a2235;
+      --border:      rgba(255,255,255,0.07);
+      --border-blue: rgba(30,109,235,0.30);
+      --text-muted:  rgba(255,255,255,0.55);
+      --text-body:   rgba(255,255,255,0.78);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --nav-h:       72px;
+      --section-py:  100px;
+      --max-w:       1320px;
+      --pad-x:       60px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--charcoal); color: var(--white); overflow-x: hidden; }
+
+    .icon { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp    { from{opacity:0;transform:translateY(24px);}  to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeRight { from{opacity:0;transform:translateX(32px);}  to{opacity:1;transform:translateX(0);} }
+    @keyframes heroZoom  { from{transform:scale(1.04);}                 to{transform:scale(1.00);} }
+    @keyframes pulse     { 0%,100%{box-shadow:0 0 0 0 var(--blue-glow);} 50%{box-shadow:0 0 0 6px transparent;} }
+    @keyframes isoPulse  { 0%,100%{box-shadow:0 0 0 0 rgba(30,109,235,.5);} 50%{box-shadow:0 0 0 5px transparent;} }
+
+    
+    /* ═══ BULLETPROOF SCROLL-REVEAL ═══════════════════════════ */
+    function revealEl(el) {
+      const delay = parseFloat(getComputedStyle(el).transitionDelay) * 1000 || 0;
+      setTimeout(() => el.classList.add('in'), delay);
+    }
+
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      if (!els.length) return;
+
+      /* Immediately show elements already in viewport */
+      els.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) revealEl(el);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { revealEl(e.target); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(el => { if (!el.classList.contains('in')) obs.observe(el); });
+      } else {
+        els.forEach(el => el.classList.add('in'));
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initReveal);
+    } else {
+      initReveal();
+    }
+    let _firstScroll = true;
+    window.addEventListener('scroll', () => {
+      if (_firstScroll) { initReveal(); _firstScroll = false; }
+    }, { passive: true });
+    /* ══════════════════════════════════════════════════════════ */
+
+/* ── Shared buttons ── */
+    .btn {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--font-body); font-size:14px; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase;
+      border:none; cursor:pointer; text-decoration:none; border-radius:3px;
+      padding:15px 30px; transition:all .25s ease; position:relative; overflow:hidden;
+    }
+    .btn-primary { background:var(--blue); color:var(--white); box-shadow:0 4px 20px rgba(30,109,235,.40); }
+    .btn-primary:hover { background:var(--blue-dark); box-shadow:0 6px 28px rgba(30,109,235,.55); transform:translateY(-2px); }
+    .btn-ghost {
+      background:transparent; color:var(--white);
+      border:1.5px solid rgba(255,255,255,.28); padding:14px 26px;
+    }
+    .btn-ghost:hover { border-color:var(--white); background:rgba(255,255,255,.06); transform:translateY(-2px); }
+
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      height:var(--nav-h); display:flex; align-items:center;
+      padding:0 var(--pad-x);
+      background:rgba(7,15,32,.96);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      box-shadow:0 1px 0 var(--border);
+    }
+    .navbar-inner {
+      width:100%; max-width:var(--max-w); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+    .logo-mark {
+      width:38px; height:38px; background:var(--blue);
+      clip-path:polygon(0 100%,50% 0,100% 100%,80% 100%,50% 30%,20% 100%);
+    }
+    .logo-text { display:flex; flex-direction:column; line-height:1; }
+    .logo-name { font-family:var(--font-display); font-size:20px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--white); }
+    .logo-tag  { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; color:var(--blue); text-transform:uppercase; margin-top:3px; }
+
+    .nav-links { display:flex; align-items:center; gap:2px; list-style:none; }
+    .nav-links a {
+      display:block; padding:8px 13px;
+      font-family:var(--font-body); font-size:13px; font-weight:500;
+      letter-spacing:.06em; text-transform:uppercase;
+      color:rgba(255,255,255,.75); text-decoration:none; border-radius:4px;
+      transition:color .2s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:4px; left:13px; right:13px;
+      height:1px; background:var(--blue); transform:scaleX(0); transition:transform .25s ease;
+    }
+    .nav-links a:hover { color:var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform:scaleX(1); }
+    .nav-links a.active { color:var(--white); }
+    .nav-cta {
+      background:var(--blue)!important; color:var(--white)!important;
+      padding:9px 20px!important; border-radius:4px!important; font-weight:600!important;
+    }
+    .nav-cta:hover { background:var(--blue-dark)!important; }
+    .nav-cta::after { display:none!important; }
+
+
+    /* ══════════════════════════════════════
+       PAGE HERO BANNER
+    ══════════════════════════════════════ */
+    .page-hero {
+      position:relative; width:100%;
+      height:480px; display:flex; align-items:flex-end;
+      overflow:hidden;
+    }
+    .page-hero-bg {
+      position:absolute; inset:0;
+      background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&q=80&auto=format&fit=crop');
+      background-size:cover; background-position:center 40%;
+      transform:scale(1.04);
+      animation:heroZoom 14s ease-out forwards;
+    }
+    .page-hero-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(105deg, rgba(5,15,35,.90) 0%, rgba(10,28,65,.80) 50%, rgba(5,15,35,.50) 100%);
+    }
+    .page-hero-overlay-2 {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(5,12,28,.95) 0%, transparent 55%);
+    }
+    .page-hero-grid {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,.055) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,.055) 1px, transparent 1px);
+      background-size:60px 60px; opacity:.55;
+    }
+    .page-hero-bar {
+      position:absolute; top:0; bottom:0; left:0; width:4px;
+      background:linear-gradient(to bottom, transparent 10%, var(--blue) 35%, var(--blue) 65%, transparent 90%);
+    }
+    .page-hero-content {
+      position:relative; z-index:10;
+      width:100%; max-width:var(--max-w); margin:0 auto;
+      padding:0 var(--pad-x) 56px;
+    }
+    .page-hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px; margin-bottom:16px;
+    }
+    .page-hero-eyebrow-dot {
+      width:6px; height:6px; border-radius:50%; background:var(--blue);
+      animation:pulse 2s infinite;
+    }
+    .page-hero-eyebrow-text {
+      font-family:var(--font-mono); font-size:11px; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--blue);
+    }
+    .page-hero-title {
+      font-family:var(--font-display);
+      font-size:clamp(52px,5.5vw,80px);
+      font-weight:800; line-height:1.0;
+      letter-spacing:-0.01em; text-transform:uppercase; color:var(--white);
+      margin-bottom:16px;
+    }
+    .page-hero-title .accent { color:var(--blue); }
+    .page-hero-sub {
+      font-size:16px; font-weight:300; color:var(--text-body); max-width:520px;
+      line-height:1.70;
+    }
+    /* Breadcrumb row */
+    .page-breadcrumb {
+      display:flex; align-items:center; gap:8px; margin-bottom:20px;
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--text-muted);
+    }
+    .page-breadcrumb a { color:var(--text-muted); text-decoration:none; transition:color .2s; }
+    .page-breadcrumb a:hover { color:var(--blue); }
+    .page-breadcrumb-sep { color:var(--blue); opacity:.5; }
+    .page-breadcrumb-current { color:var(--blue); }
+
+
+    /* ══════════════════════════════════════
+       SHARED SECTION CHROME
+    ══════════════════════════════════════ */
+    .grid-overlay {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,.038) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,.038) 1px, transparent 1px);
+      background-size:60px 60px; pointer-events:none;
+    }
+    .section-top-line {
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue) 0%,rgba(30,109,235,.15) 55%,transparent 100%);
+    }
+    .glow-right {
+      position:absolute; top:-80px; right:-120px;
+      width:500px; height:500px;
+      background:radial-gradient(circle,rgba(30,109,235,.09) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .glow-left {
+      position:absolute; bottom:-80px; left:-120px;
+      width:500px; height:500px;
+      background:radial-gradient(circle,rgba(30,109,235,.09) 0%,transparent 70%);
+      pointer-events:none;
+    }
+
+    /* Shared eyebrow / heading / divider */
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
+    }
+    .eyebrow-line { width:32px; height:2px; background:var(--blue); }
+    .eyebrow-text { font-family:var(--font-mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--blue); }
+
+    .section-heading {
+      font-family:var(--font-display);
+      font-size:clamp(38px,3.4vw,54px);
+      font-weight:800; line-height:1.0;
+      letter-spacing:-0.01em; text-transform:uppercase; color:var(--white);
+      margin-bottom:10px;
+    }
+    .section-heading .accent { color:var(--blue); }
+
+    .heading-divider {
+      display:flex; align-items:center; gap:10px; margin-bottom:28px;
+    }
+    .heading-divider-line { width:52px; height:2px; background:var(--blue); }
+    .heading-divider-dot  { width:4px; height:4px; border-radius:50%; background:var(--grey); }
+
+    .body-text {
+      font-size:clamp(15px,1.2vw,17px); font-weight:300; line-height:1.82;
+      color:var(--text-body);
+    }
+    .body-text + .body-text { margin-top:16px; }
+    .body-text strong { font-weight:600; color:var(--white); }
+
+
+    /* ══════════════════════════════════════
+       1. COMPANY OVERVIEW
+    ══════════════════════════════════════ */
+    .overview {
+      position:relative; padding:var(--section-py) var(--pad-x);
+      background:var(--surface); overflow:hidden;
+    }
+    .overview-inner {
+      position:relative; max-width:var(--max-w); margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+    }
+
+    /* Image side */
+    .overview-img-col { position:relative; padding-right:32px; }
+    .overview-img-frame {
+      position:relative; border-radius:6px; overflow:hidden;
+      aspect-ratio:4/5; max-height:560px;
+    }
+    .overview-img-frame img {
+      width:100%; height:100%; object-fit:cover; object-position:center;
+      display:block; transition:transform .8s ease;
+    }
+    .overview-img-frame:hover img { transform:scale(1.03); }
+    .overview-img-frame::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 55%,rgba(5,12,28,.70) 100%);
+    }
+    /* Blueprint brackets */
+    .bk-tl,.bk-br { position:absolute; width:44px; height:44px; pointer-events:none; z-index:3; }
+    .bk-tl { top:-4px; left:-4px; border-top:3px solid var(--blue); border-left:3px solid var(--blue); }
+    .bk-br { bottom:-4px; right:28px; border-bottom:3px solid var(--blue); border-right:3px solid var(--blue); }
+
+    /* Floating stat pill */
+    .overview-stat-pill {
+      position:absolute; bottom:24px; left:24px; z-index:10;
+      background:rgba(8,18,42,.90); backdrop-filter:blur(14px);
+      border:1px solid var(--border-blue); border-radius:5px;
+      padding:14px 18px; display:flex; align-items:center; gap:12px;
+    }
+    .stat-pill-icon {
+      width:38px; height:38px; background:var(--blue); border-radius:4px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .stat-pill-value {
+      font-family:var(--font-display); font-size:26px; font-weight:800;
+      color:var(--white); line-height:1;
+    }
+    .stat-pill-value span { color:var(--blue); }
+    .stat-pill-label {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--text-muted); margin-top:3px; display:block;
+    }
+
+    /* Quick facts grid */
+    .overview-facts {
+      display:grid; grid-template-columns:1fr 1fr; gap:2px;
+      border:1px solid var(--border); border-radius:6px; overflow:hidden;
+      margin-top:40px;
+    }
+    .fact-item {
+      background:var(--surface-2); padding:20px 22px;
+      display:flex; flex-direction:column; gap:4px;
+      transition:background .25s; position:relative;
+    }
+    .fact-item:hover { background:rgba(30,109,235,.10); }
+    .fact-item::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--blue); transform:scaleX(0); transform-origin:left;
+      transition:transform .35s ease;
+    }
+    .fact-item:hover::before { transform:scaleX(1); }
+    .fact-item + .fact-item { border-left:1px solid var(--border); }
+    .fact-item:nth-child(3), .fact-item:nth-child(4) { border-top:1px solid var(--border); border-left:none; }
+    .fact-item:nth-child(4) { border-left:1px solid var(--border); }
+    .fact-label { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); }
+    .fact-value { font-family:var(--font-display); font-size:26px; font-weight:800; color:var(--white); line-height:1; }
+    .fact-value span { color:var(--blue); font-size:18px; }
+
+
+    /* ══════════════════════════════════════
+       2. VISION & MISSION
+    ══════════════════════════════════════ */
+    .vision-mission {
+      position:relative; padding:var(--section-py) var(--pad-x);
+      background:var(--charcoal); overflow:hidden;
+    }
+    .vm-inner {
+      position:relative; max-width:var(--max-w); margin:0 auto;
+    }
+    .vm-header {
+      text-align:center; margin-bottom:64px;
+    }
+    .vm-eyebrow {
+      display:inline-flex; align-items:center; gap:12px; margin-bottom:18px;
+    }
+    .vm-cards {
+      display:grid; grid-template-columns:1fr 1fr; gap:24px;
+    }
+    .vm-card {
+      position:relative; border-radius:6px; overflow:hidden;
+      border:1px solid var(--border); padding:52px 48px;
+      transition:border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .vm-card:hover {
+      border-color:rgba(30,109,235,.55);
+      transform:translateY(-4px);
+      box-shadow:0 16px 48px rgba(0,0,0,.32), 0 0 0 1px rgba(30,109,235,.16);
+    }
+    /* Vision — charcoal surface */
+    .vm-card--vision { background:var(--surface); }
+    /* Mission — slightly darker */
+    .vm-card--mission { background:var(--surface-2); }
+
+    .vm-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue),rgba(30,109,235,.35));
+      transform:scaleX(0); transform-origin:left; transition:transform .38s ease;
+    }
+    .vm-card:hover::before { transform:scaleX(1); }
+
+    /* Large watermark word */
+    .vm-watermark {
+      position:absolute; top:24px; right:28px;
+      font-family:var(--font-display); font-size:80px; font-weight:800; line-height:1;
+      color:rgba(255,255,255,.025); letter-spacing:-.02em;
+      pointer-events:none; user-select:none; text-transform:uppercase;
+      transition:color .3s;
+    }
+    .vm-card:hover .vm-watermark { color:rgba(30,109,235,.06); }
+
+    .vm-icon-wrap {
+      width:56px; height:56px;
+      background:var(--blue-subtle); border:1px solid var(--border-blue);
+      border-radius:7px; display:flex; align-items:center; justify-content:center;
+      margin-bottom:28px; transition:background .3s, border-color .3s, box-shadow .3s;
+    }
+    .vm-card:hover .vm-icon-wrap {
+      background:rgba(30,109,235,.18); border-color:rgba(30,109,235,.55);
+      box-shadow:0 0 22px rgba(30,109,235,.22);
+    }
+    .vm-icon { width:28px; height:28px; color:var(--blue); }
+
+    .vm-label {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--blue); margin-bottom:10px;
+    }
+    .vm-title {
+      font-family:var(--font-display); font-size:30px; font-weight:800;
+      text-transform:uppercase; color:var(--white); line-height:1.0;
+      margin-bottom:16px;
+    }
+    .vm-divider {
+      width:40px; height:2px; background:var(--blue); margin-bottom:18px;
+      border-radius:1px; transition:width .35s ease;
+    }
+    .vm-card:hover .vm-divider { width:64px; }
+    .vm-text {
+      font-size:15px; font-weight:300; line-height:1.82;
+      color:var(--text-body); transition:color .2s;
+    }
+    .vm-card:hover .vm-text { color:var(--white); }
+
+
+    /* ══════════════════════════════════════
+       3. COMPANY HISTORY
+    ══════════════════════════════════════ */
+    .history {
+      position:relative; padding:var(--section-py) var(--pad-x);
+      background:var(--surface); overflow:hidden;
+    }
+    .history-inner {
+      position:relative; max-width:var(--max-w); margin:0 auto;
+    }
+    .history-layout {
+      display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+    }
+    /* Timeline */
+    .timeline { position:relative; padding-left:0; }
+
+    /* Vertical line */
+    .timeline::before {
+      content:''; position:absolute; left:17px; top:8px; bottom:8px; width:2px;
+      background:linear-gradient(to bottom, var(--blue) 0%, rgba(30,109,235,.15) 100%);
+    }
+
+    .tl-item {
+      position:relative; padding-left:54px; margin-bottom:44px;
+    }
+    .tl-item:last-child { margin-bottom:0; }
+
+    /* Dot */
+    .tl-dot {
+      position:absolute; left:8px; top:6px;
+      width:20px; height:20px; border-radius:50%;
+      background:var(--blue); border:3px solid var(--charcoal);
+      box-shadow:0 0 0 2px var(--blue);
+      z-index:2;
+      transition:box-shadow .3s;
+    }
+    .tl-item:hover .tl-dot { box-shadow:0 0 0 4px rgba(30,109,235,.35); }
+
+    .tl-year {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.20em;
+      text-transform:uppercase; color:var(--blue); margin-bottom:6px;
+    }
+    .tl-event-title {
+      font-family:var(--font-display); font-size:19px; font-weight:800;
+      text-transform:uppercase; letter-spacing:.03em; color:var(--white);
+      line-height:1.1; margin-bottom:8px;
+    }
+    .tl-event-desc {
+      font-size:14px; font-weight:300; line-height:1.72; color:var(--text-muted);
+      transition:color .2s;
+    }
+    .tl-item:hover .tl-event-desc { color:var(--text-body); }
+
+    /* Right: narrative + image */
+    .history-right { display:flex; flex-direction:column; gap:32px; }
+    .history-narrative { }
+    .history-img {
+      position:relative; border-radius:6px; overflow:hidden;
+      aspect-ratio:16/10; border:1px solid var(--border);
+    }
+    .history-img img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .8s ease;
+    }
+    .history-img:hover img { transform:scale(1.04); }
+    .history-img::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(5,12,28,.55) 0%, transparent 50%);
+    }
+    .history-img-caption {
+      position:absolute; bottom:16px; left:20px; right:20px; z-index:3;
+      font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em;
+      text-transform:uppercase; color:rgba(255,255,255,.60);
+    }
+
+
+    /* ══════════════════════════════════════
+       4. LEADERSHIP TEAM
+    ══════════════════════════════════════ */
+    .team {
+      position:relative; padding:var(--section-py) var(--pad-x);
+      background:var(--charcoal); overflow:hidden;
+    }
+    .team-inner {
+      position:relative; max-width:var(--max-w); margin:0 auto;
+    }
+    .team-header { text-align:center; margin-bottom:60px; }
+    .team-eyebrow { display:inline-flex; align-items:center; gap:12px; margin-bottom:18px; }
+
+    .team-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    }
+
+    .team-card {
+      position:relative; background:var(--surface);
+      border:1px solid var(--border); border-radius:6px; overflow:hidden;
+      transition:border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .team-card:hover {
+      border-color:rgba(30,109,235,.50);
+      transform:translateY(-5px);
+      box-shadow:0 18px 48px rgba(0,0,0,.35), 0 0 0 1px rgba(30,109,235,.18);
+    }
+    .team-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue),rgba(30,109,235,.35));
+      transform:scaleX(0); transform-origin:left; transition:transform .38s ease;
+    }
+    .team-card:hover::before { transform:scaleX(1); }
+
+    /* Avatar area */
+    .team-avatar-wrap {
+      position:relative; height:200px; overflow:hidden;
+      background:var(--surface-2);
+    }
+    /* Initials avatar */
+    .team-avatar-initials {
+      width:100%; height:100%;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-display); font-size:64px; font-weight:800;
+      color:rgba(30,109,235,.30); letter-spacing:-.02em;
+      background:linear-gradient(135deg, var(--surface-2) 0%, rgba(30,109,235,.08) 100%);
+      position:relative;
+    }
+    .team-avatar-initials::after {
+      content:''; position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,.04) 1px,transparent 1px);
+      background-size:30px 30px;
+    }
+    /* Bottom gradient on avatar */
+    .team-avatar-wrap::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(17,24,39,.95) 0%,transparent 60%);
+    }
+    /* Role badge overlay */
+    .team-role-badge {
+      position:absolute; bottom:12px; left:16px; right:16px; z-index:3;
+    }
+    .team-role-tag {
+      display:inline-flex; align-items:center; gap:5px;
+      background:rgba(30,109,235,.20); border:1px solid rgba(30,109,235,.40);
+      border-radius:3px; padding:4px 10px;
+      font-family:var(--font-mono); font-size:9px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--blue);
+    }
+    .team-role-dot { width:4px; height:4px; border-radius:50%; background:var(--blue); }
+
+    /* Card body */
+    .team-body { padding:22px 24px 26px; }
+    .team-name {
+      font-family:var(--font-display); font-size:22px; font-weight:800;
+      text-transform:uppercase; letter-spacing:.03em; color:var(--white);
+      line-height:1.0; margin-bottom:4px;
+    }
+    .team-title {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--text-muted); margin-bottom:14px;
+    }
+    .team-divider {
+      width:32px; height:2px; background:var(--blue); margin-bottom:12px;
+      border-radius:1px; transition:width .35s;
+    }
+    .team-card:hover .team-divider { width:52px; }
+    .team-bio {
+      font-size:13px; font-weight:300; line-height:1.70; color:var(--text-muted);
+      transition:color .2s;
+    }
+    .team-card:hover .team-bio { color:var(--text-body); }
+
+    /* Stagger */
+    .team-card:nth-child(1){transition-delay:.00s;}
+    .team-card:nth-child(2){transition-delay:.10s;}
+    .team-card:nth-child(3){transition-delay:.20s;}
+
+
+    /* ══════════════════════════════════════
+       5. CERTIFICATIONS
+    ══════════════════════════════════════ */
+    .certs {
+      position:relative; padding:var(--section-py) var(--pad-x);
+      background:var(--surface); overflow:hidden;
+    }
+    .certs-inner {
+      position:relative; max-width:var(--max-w); margin:0 auto;
+    }
+    .certs-layout {
+      display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:center;
+    }
+
+    /* Cert cards grid */
+    .cert-cards {
+      display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    }
+    .cert-card {
+      position:relative; background:var(--surface-2);
+      border:1px solid var(--border); border-radius:6px;
+      padding:28px 24px; display:flex; flex-direction:column; gap:14px;
+      transition:border-color .3s, transform .3s, box-shadow .3s;
+      overflow:hidden;
+    }
+    .cert-card:hover {
+      border-color:rgba(30,109,235,.55);
+      transform:translateY(-4px);
+      box-shadow:0 12px 36px rgba(0,0,0,.30);
+    }
+    .cert-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue),rgba(30,109,235,.35));
+      transform:scaleX(0); transform-origin:left; transition:transform .35s ease;
+    }
+    .cert-card:hover::before { transform:scaleX(1); }
+    .cert-card::after {
+      content:''; position:absolute; bottom:0; right:0;
+      width:24px; height:24px;
+      border-bottom:2px solid rgba(30,109,235,.25);
+      border-right: 2px solid rgba(30,109,235,.25);
+      transition:border-color .3s, width .3s, height .3s;
+    }
+    .cert-card:hover::after { border-color:rgba(30,109,235,.70); width:32px; height:32px; }
+
+    .cert-icon-wrap {
+      width:48px; height:48px; background:var(--blue-subtle);
+      border:1px solid var(--border-blue); border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .3s, border-color .3s;
+    }
+    .cert-card:hover .cert-icon-wrap {
+      background:rgba(30,109,235,.18); border-color:rgba(30,109,235,.55);
+    }
+    .cert-icon { width:24px; height:24px; color:var(--blue); }
+
+    .cert-name {
+      font-family:var(--font-display); font-size:17px; font-weight:800;
+      text-transform:uppercase; letter-spacing:.04em; color:var(--white); line-height:1.1;
+    }
+    .cert-body { font-size:13px; font-weight:300; line-height:1.68; color:var(--text-muted); transition:color .2s; }
+    .cert-card:hover .cert-body { color:var(--text-body); }
+    .cert-status {
+      display:inline-flex; align-items:center; gap:5px;
+      font-family:var(--font-mono); font-size:9px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--blue);
+      background:var(--blue-subtle); border:1px solid var(--border-blue);
+      border-radius:3px; padding:3px 8px; width:fit-content;
+    }
+    .cert-status-dot { width:4px; height:4px; border-radius:50%; background:var(--blue); animation:isoPulse 2.2s infinite; }
+
+    /* Stagger */
+    .cert-card:nth-child(1){transition-delay:.00s;}
+    .cert-card:nth-child(2){transition-delay:.09s;}
+    .cert-card:nth-child(3){transition-delay:.18s;}
+    .cert-card:nth-child(4){transition-delay:.27s;}
+
+    /* Right: narrative + commitment strip */
+    .certs-right { display:flex; flex-direction:column; gap:32px; }
+
+    .commitment-strip {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:6px; padding:32px 28px;
+      position:relative; overflow:hidden;
+    }
+    .commitment-strip::before {
+      content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+      background:linear-gradient(to bottom, var(--blue) 0%, rgba(30,109,235,.20) 100%);
+    }
+    .commitment-strip-title {
+      font-family:var(--font-display); font-size:20px; font-weight:800;
+      text-transform:uppercase; color:var(--white); margin-bottom:14px;
+    }
+    .commitment-strip-text {
+      font-size:14px; font-weight:300; line-height:1.78; color:var(--text-body);
+    }
+
+
+    /* ══════════════════════════════════════
+       BOTTOM CTA STRIP (inline)
+    ══════════════════════════════════════ */
+    .about-cta-strip {
+      position:relative; padding:80px var(--pad-x);
+      background:var(--blue); overflow:hidden;
+    }
+    .about-cta-bg {
+      position:absolute; inset:0;
+      background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80&auto=format&fit=crop');
+      background-size:cover; background-position:center; opacity:.08;
+    }
+    .about-cta-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(20,85,192,.96) 0%,rgba(30,109,235,.92) 100%);
+    }
+    .about-cta-grid {
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+    .about-cta-inner {
+      position:relative; z-index:10;
+      max-width:var(--max-w); margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:40px;
+      flex-wrap:wrap;
+    }
+    .about-cta-left { flex:1; }
+    .about-cta-eyebrow {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.22em;
+      text-transform:uppercase; color:rgba(255,255,255,.70); margin-bottom:12px;
+    }
+    .about-cta-title {
+      font-family:var(--font-display);
+      font-size:clamp(32px,3.2vw,50px); font-weight:800;
+      text-transform:uppercase; color:var(--white); line-height:1.0;
+    }
+    .about-cta-actions { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+    .btn-white {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--font-body); font-size:14px; font-weight:700;
+      letter-spacing:.08em; text-transform:uppercase;
+      background:var(--white); color:var(--blue); border:none;
+      border-radius:3px; padding:15px 30px; cursor:pointer; text-decoration:none;
+      box-shadow:0 6px 24px rgba(0,0,0,.25); transition:all .25s;
+    }
+    .btn-white:hover { background:#f0f5ff; transform:translateY(-2px); box-shadow:0 10px 32px rgba(0,0,0,.32); }
+    .btn-outline-white {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--font-body); font-size:14px; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase;
+      background:transparent; color:var(--white);
+      border:1.5px solid rgba(255,255,255,.55); border-radius:3px;
+      padding:14px 26px; cursor:pointer; text-decoration:none; transition:all .25s;
+    }
+    .btn-outline-white:hover { border-color:var(--white); background:rgba(255,255,255,.10); transform:translateY(-2px); }
+
+
+    /* ══════════════════════════════════════
+       FOOTER (same as main page)
+    ══════════════════════════════════════ */
+    .site-footer {
+      position:relative; background:var(--charcoal);
+      border-top:1px solid var(--border); overflow:hidden;
+    }
+    .site-footer::before {
+      content:''; position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(30,109,235,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,109,235,.035) 1px,transparent 1px);
+      background-size:60px 60px; pointer-events:none;
+    }
+    .footer-glow {
+      position:absolute; bottom:-80px; left:-100px; width:420px; height:420px;
+      background:radial-gradient(circle,rgba(30,109,235,.08) 0%,transparent 70%); pointer-events:none;
+    }
+    .footer-top-bar {
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--blue) 0%,rgba(30,109,235,.30) 50%,transparent 100%);
+    }
+    .footer-mini {
+      position:relative; z-index:2;
+      max-width:var(--max-w); margin:0 auto;
+      padding:32px var(--pad-x);
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    }
+    .footer-copy {
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--text-muted);
+    }
+    .footer-copy span { color:var(--blue); }
+    .footer-back {
+      display:flex; align-items:center; gap:7px;
+      font-family:var(--font-mono); font-size:10px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--blue); text-decoration:none; transition:color .2s;
+    }
+    .footer-back:hover { color:#5BA4FF; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="hallel-engineering.html" class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <span class="logo-name">Hallel</span>
+          <span class="logo-tag">Engineering Ltd.</span>
+        </div>
+      </a>
+            <ul class="nav-links">
+        <li><a href="hallel-engineering.html">Home</a></li>
+        <li><a href="#" class="active">About</a></li>
+        <li><a href="hallel-engineering-services-page.html">Services</a></li>
+        <li><a href="hallel-engineering-projects-page.html">Projects</a></li>
+        <li><a href="hallel-engineering.html#testimonials">Testimonials</a></li>
+        <li><a href="hallel-engineering-contact-page.html" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════
+       PAGE HERO BANNER
+  ══════════════════════════════ -->
+  <div class="page-hero" style="padding-top:var(--nav-h);">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-overlay-2"></div>
+    <div class="page-hero-grid"></div>
+    <div class="page-hero-bar"></div>
+
+    <div class="page-hero-content">
+      <div class="page-breadcrumb">
+        <a href="hallel-engineering.html">Home</a>
+        <span class="page-breadcrumb-sep">/</span>
+        <span class="page-breadcrumb-current">About Us</span>
+      </div>
+      <div class="page-hero-eyebrow">
+        <div class="page-hero-eyebrow-dot"></div>
+        <span class="page-hero-eyebrow-text">Est. 2002 · COREN Registered · ISO 9001</span>
+      </div>
+      <h1 class="page-hero-title">
+        About <span class="accent">Hallel</span><br>Engineering
+      </h1>
+      <p class="page-hero-sub">
+        Two decades of precision engineering, structural integrity, and
+        unwavering commitment to Nigeria's infrastructure growth.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       1. COMPANY OVERVIEW
+  ══════════════════════════════ -->
+  <section class="overview" id="overview">
+    <div class="grid-overlay"></div>
+    <div class="section-top-line"></div>
+    <div class="glow-right"></div>
+
+    <div class="overview-inner">
+
+      <!-- Image -->
+      <div class="overview-img-col reveal-left">
+        <div class="overview-img-frame">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&q=80&auto=format&fit=crop" alt="Hallel Engineering team" loading="lazy"/>
+        </div>
+        <div class="bk-tl"></div>
+        <div class="bk-br"></div>
+        <div class="overview-stat-pill">
+          <div class="stat-pill-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-pill-value">22<span>+</span></div>
+            <span class="stat-pill-label">Years Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal-right" style="display:flex;flex-direction:column;">
+        <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Who We Are</span></div>
+        <h2 class="section-heading">Company <span class="accent">Overview</span></h2>
+        <div class="heading-divider"><div class="heading-divider-line"></div><div class="heading-divider-dot"></div></div>
+
+        <p class="body-text">
+          <strong>Hallel Engineering Ltd.</strong> is a leading Nigerian civil engineering and construction company incorporated and based in Lagos State. Founded in 2002, we have grown from a focused infrastructure consultancy into a full-service engineering firm with active project delivery across multiple states.
+        </p>
+        <p class="body-text" style="margin-top:14px;">
+          We specialise in <strong>marine and coastal infrastructure</strong>, structural steel fabrication, erosion control systems, drainage engineering, and shoreline protection. Our diverse portfolio spans government contracts, energy sector facilities, commercial developments, and environmental projects.
+        </p>
+        <p class="body-text" style="margin-top:14px;">
+          At Hallel Engineering, every project is approached with the same standard: precision planning, rigorous quality control, and a commitment to <strong>safety above all else</strong>. Our team of certified engineers, technicians, and project managers brings specialist expertise to every engagement, supported by modern equipment and proven methodologies.
+        </p>
+
+        <!-- Quick facts -->
+        <div class="overview-facts" style="margin-top:36px;">
+          <div class="fact-item">
+            <span class="fact-label">Founded</span>
+            <div class="fact-value">2002</div>
+          </div>
+          <div class="fact-item">
+            <span class="fact-label">Projects</span>
+            <div class="fact-value">400<span>+</span></div>
+          </div>
+          <div class="fact-item" style="border-top:1px solid var(--border);">
+            <span class="fact-label">Engineers</span>
+            <div class="fact-value">85<span>+</span></div>
+          </div>
+          <div class="fact-item" style="border-top:1px solid var(--border);border-left:1px solid var(--border);">
+            <span class="fact-label">Satisfaction</span>
+            <div class="fact-value">98<span>%</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       2. VISION & MISSION
+  ══════════════════════════════ -->
+  <section class="vision-mission" id="vision-mission">
+    <div class="grid-overlay"></div>
+    <div class="glow-left"></div>
+
+    <div class="vm-inner">
+      <div class="vm-header reveal">
+        <div class="vm-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Our Purpose</span>
+          <div class="eyebrow-line"></div>
+        </div>
+        <h2 class="section-heading" style="text-align:center;">Vision &amp; <span class="accent">Mission</span></h2>
+        <p style="font-size:15px;font-weight:300;color:var(--text-body);max-width:460px;margin:14px auto 0;line-height:1.75;text-align:center;">
+          The principles that guide every decision, every project, and every partnership.
+        </p>
+      </div>
+
+      <div class="vm-cards">
+
+        <!-- Vision -->
+        <div class="vm-card vm-card--vision reveal">
+          <div class="vm-watermark">Vision</div>
+          <div class="vm-icon-wrap">
+            <svg class="vm-icon icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M12 5C7 5 2.73 8.11 1 12.5 2.73 16.89 7 20 12 20s9.27-3.11 11-7.5C21.27 8.11 17 5 12 5z"/>
+            </svg>
+          </div>
+          <div class="vm-label">Our Vision</div>
+          <div class="vm-title">Leading Position<br>in Nigeria</div>
+          <div class="vm-divider"></div>
+          <p class="vm-text">
+            To attain a leading position in Nigeria's construction and civil engineering
+            industry by delivering innovative, high-quality solutions that bring our
+            clients' ideas to life through advanced technology and a dedicated team
+            of professionals.
+          </p>
+        </div>
+
+        <!-- Mission -->
+        <div class="vm-card vm-card--mission reveal">
+          <div class="vm-watermark">Mission</div>
+          <div class="vm-icon-wrap">
+            <svg class="vm-icon icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <div class="vm-label">Our Mission</div>
+          <div class="vm-title">Skilled People,<br>Driven Results</div>
+          <div class="vm-divider"></div>
+          <p class="vm-text">
+            We are determined to rank among the leading construction and civil
+            engineering firms through our highly skilled and motivated personnel,
+            to render technology-driven services and execute projects with
+            environmental safety and client's satisfaction as priority.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       3. COMPANY HISTORY
+  ══════════════════════════════ -->
+  <section class="history" id="history">
+    <div class="grid-overlay"></div>
+    <div class="section-top-line"></div>
+    <div class="glow-right"></div>
+
+    <div class="history-inner">
+      <div class="eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Journey</span></div>
+      <h2 class="section-heading reveal">Company <span class="accent">History</span></h2>
+      <div class="heading-divider reveal"><div class="heading-divider-line"></div><div class="heading-divider-dot"></div></div>
+
+      <div class="history-layout" style="margin-top:48px;">
+
+        <!-- Timeline -->
+        <div class="timeline">
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2002 — Foundation</div>
+            <div class="tl-event-title">Incorporation &amp; Early Works</div>
+            <p class="tl-event-desc">Hallel Engineering Ltd. was incorporated in Lagos State, Nigeria. The company commenced operations focusing on drainage systems and small-scale civil works across Lagos and the surrounding region, quickly earning a reputation for quality and reliability.</p>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2006 — Expansion</div>
+            <div class="tl-event-title">Marine &amp; Coastal Division</div>
+            <p class="tl-event-desc">Following sustained growth, Hallel established its Marine Infrastructure division, undertaking its first jetty and shore-wall contracts in Rivers State. The company expanded its workforce and acquired specialised marine construction equipment.</p>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2010 — Certification</div>
+            <div class="tl-event-title">COREN Registration &amp; ISO Accreditation</div>
+            <p class="tl-event-desc">Hallel Engineering achieved full registration with the Council for the Regulation of Engineering in Nigeria (COREN) and obtained ISO 9001 quality management certification, formalising our commitment to engineering excellence and international standards.</p>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2015 — Scale</div>
+            <div class="tl-event-title">Steel Fabrication &amp; Multi-State Projects</div>
+            <p class="tl-event-desc">The company launched a dedicated Steel Fabrication unit, enabling in-house production of structural steel assemblies. Project delivery expanded to cover nine states, including active engagement with NDDC and federal infrastructure programmes.</p>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2020 — Safety Milestone</div>
+            <div class="tl-event-title">Zero LTI Record Achieved</div>
+            <p class="tl-event-desc">Hallel Engineering recorded its first full year with zero Lost Time Injuries across all active sites — a milestone that reflected the maturity of our HSE management systems and a deeply embedded safety culture across the organisation.</p>
+          </div>
+
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2024 — Present</div>
+            <div class="tl-event-title">400+ Projects &amp; Growing</div>
+            <p class="tl-event-desc">Today, Hallel Engineering stands as a trusted name in Nigeria's civil engineering sector with over 400 completed projects, 85+ qualified engineers, and a portfolio spanning marine, structural, environmental, and drainage infrastructure.</p>
+          </div>
+
+        </div><!-- /timeline -->
+
+        <!-- Right narrative + image -->
+        <div class="history-right">
+          <div class="history-narrative reveal">
+            <p class="body-text">
+              Our growth over two decades reflects a consistent dedication to quality over volume, and to long-term client relationships over one-time engagements. From our earliest drainage projects in Lagos to complex marine infrastructure along the Niger Delta, every milestone in our history has been earned through hard work and technical integrity.
+            </p>
+            <p class="body-text" style="margin-top:14px;">
+              <strong>Hallel Engineering's story is one of steady, purposeful growth</strong> — built on the confidence of returning clients, the skill of our people, and a management philosophy that puts safety, excellence, and accountability at the centre of everything we do.
+            </p>
+          </div>
+
+          <div class="history-img reveal">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop" alt="Construction site — Hallel Engineering" loading="lazy"/>
+            <div class="history-img-caption">Active project site — Port Harcourt, Rivers State</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       4. LEADERSHIP TEAM
+  ══════════════════════════════ -->
+  <section class="team" id="team">
+    <div class="grid-overlay"></div>
+    <div class="glow-right"></div>
+
+    <div class="team-inner">
+      <div class="team-header reveal">
+        <div class="team-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Our People</span>
+          <div class="eyebrow-line"></div>
+        </div>
+        <h2 class="section-heading" style="text-align:center;">Leadership <span class="accent">Team</span></h2>
+        <p style="font-size:15px;font-weight:300;color:var(--text-body);max-width:460px;margin:14px auto 0;line-height:1.75;text-align:center;">
+          Experienced professionals who lead every project with rigour, accountability, and technical depth.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <!-- Leader 1 -->
+        <div class="team-card reveal">
+          <div class="team-avatar-wrap">
+            <div class="team-avatar-initials">OA</div>
+            <div class="team-role-badge">
+              <div class="team-role-tag"><div class="team-role-dot"></div>Executive</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <div class="team-name">Engr. Oluwaseun Adeyemi</div>
+            <div class="team-title">Managing Director &amp; Principal Engineer</div>
+            <div class="team-divider"></div>
+            <p class="team-bio">COREN-registered civil engineer with over 24 years of experience in marine infrastructure, structural design, and project management. Holds a B.Eng in Civil Engineering and an MBA. Leads the company's strategic direction and technical oversight on flagship projects.</p>
+          </div>
+        </div>
+
+        <!-- Leader 2 -->
+        <div class="team-card reveal">
+          <div class="team-avatar-wrap">
+            <div class="team-avatar-initials">FN</div>
+            <div class="team-role-badge">
+              <div class="team-role-tag"><div class="team-role-dot"></div>Operations</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <div class="team-name">Engr. Funmi Nwosu</div>
+            <div class="team-title">Director of Engineering &amp; Operations</div>
+            <div class="team-divider"></div>
+            <p class="team-bio">Specialist in geotechnical and coastal engineering with 18 years of field and design experience. Oversees engineering delivery, quality assurance, and HSE compliance across all active project sites. Certified in ISO 9001 quality management systems.</p>
+          </div>
+        </div>
+
+        <!-- Leader 3 -->
+        <div class="team-card reveal">
+          <div class="team-avatar-wrap">
+            <div class="team-avatar-initials">BK</div>
+            <div class="team-role-badge">
+              <div class="team-role-tag"><div class="team-role-dot"></div>Projects</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <div class="team-name">Mr. Babatunde Kehinde</div>
+            <div class="team-title">Head of Project Management &amp; Client Relations</div>
+            <div class="team-divider"></div>
+            <p class="team-bio">PMP-certified project manager with 15 years of experience coordinating complex multi-disciplinary construction contracts across the oil and gas, government, and commercial sectors. Primary point of contact for all client engagement and contract administration.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       5. CERTIFICATIONS
+  ══════════════════════════════ -->
+  <section class="certs" id="certifications">
+    <div class="grid-overlay"></div>
+    <div class="section-top-line"></div>
+    <div class="glow-left"></div>
+
+    <div class="certs-inner">
+      <div class="eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Standards &amp; Compliance</span></div>
+      <h2 class="section-heading reveal">Certifications &amp; <span class="accent">Accreditations</span></h2>
+      <div class="heading-divider reveal"><div class="heading-divider-line"></div><div class="heading-divider-dot"></div></div>
+
+      <div class="certs-layout" style="margin-top:48px;">
+
+        <!-- Cert cards -->
+        <div class="cert-cards">
+
+          <div class="cert-card reveal">
+            <div class="cert-icon-wrap">
+              <svg class="cert-icon icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="cert-name">ISO 9001:2015</div>
+            <p class="cert-body">Quality Management System certification ensuring all engineering processes meet international standards for consistency, client satisfaction, and continual improvement.</p>
+            <div class="cert-status"><div class="cert-status-dot"></div>Active &amp; Current</div>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-icon-wrap">
+              <svg class="cert-icon icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div class="cert-name">COREN Registered</div>
+            <p class="cert-body">Full registration with the Council for the Regulation of Engineering in Nigeria — affirming that all principal engineers meet national professional licensing requirements.</p>
+            <div class="cert-status"><div class="cert-status-dot"></div>Active &amp; Current</div>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-icon-wrap">
+              <svg class="cert-icon icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            </div>
+            <div class="cert-name">CORBON Certified</div>
+            <p class="cert-body">Certification from the Council of Registered Builders of Nigeria, confirming that our building professionals meet the statutory requirements for construction practice.</p>
+            <div class="cert-status"><div class="cert-status-dot"></div>Active &amp; Current</div>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-icon-wrap">
+              <svg class="cert-icon icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="cert-name">NIA Member</div>
+            <p class="cert-body">Active membership of the Nigerian Institute of Architects and related professional bodies, reflecting our commitment to interdisciplinary standards in the built environment.</p>
+            <div class="cert-status"><div class="cert-status-dot"></div>Active &amp; Current</div>
+          </div>
+
+        </div><!-- /cert-cards -->
+
+        <!-- Right narrative -->
+        <div class="certs-right reveal-right">
+
+          <div>
+            <p class="body-text">
+              Our certifications are not merely credentials — they represent the operational discipline that governs how we plan, execute, and review every engagement. Compliance with national and international standards is embedded into our project lifecycle from kick-off through commissioning.
+            </p>
+            <p class="body-text" style="margin-top:14px;">
+              Hallel Engineering undergoes regular third-party audits to maintain the integrity of our quality management system, and our HSE framework is reviewed and updated continuously to reflect evolving best practices in construction safety.
+            </p>
+          </div>
+
+          <div class="commitment-strip">
+            <div class="commitment-strip-title">Our Quality Commitment</div>
+            <p class="commitment-strip-text">
+              Every project we undertake is bound by a formal quality plan, site-level inspection protocols, and documented hold-points at critical milestones. We do not compromise on workmanship, materials, or safety — not under schedule pressure, not under cost pressure, not ever.
+            </p>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="hallel-engineering-contact-page.html" class="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Request a Quote
+            </a>
+            <a href="#overview" class="btn btn-ghost">
+              Back to Top
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       BOTTOM CTA STRIP
+  ══════════════════════════════ -->
+  <div class="about-cta-strip">
+    <div class="about-cta-bg"></div>
+    <div class="about-cta-overlay"></div>
+    <div class="about-cta-grid"></div>
+    <div class="about-cta-inner">
+      <div class="about-cta-left">
+        <div class="about-cta-eyebrow">Ready to Work With Us?</div>
+        <div class="about-cta-title">Start Your Next<br>Engineering Project</div>
+      </div>
+      <div class="about-cta-actions">
+        <a href="hallel-engineering-contact-page.html" class="btn-white">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Request a Quote
+        </a>
+        <a href="hallel-engineering-services-page.html" class="btn-outline-white">
+          View Our Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-glow"></div>
+    <div class="footer-top-bar"></div>
+    <div class="footer-mini">
+      <div class="footer-copy">© 2024 <span>Hallel Engineering Ltd.</span> All Rights Reserved.</div>
+      <a href="hallel-engineering.html" class="footer-back">
+        ← Back to Main Site
+      </a>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════
+       SCRIPT
+  ══════════════════════════════ -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = parseFloat(getComputedStyle(el).transitionDelay) * 1000 || 0;
+          setTimeout(() => el.classList.add('in'), delay);
+          revealObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.10 });
+    revealEls.forEach(el => revealObs.observe(el));
+  </script>
+
+</body>
+</html>
